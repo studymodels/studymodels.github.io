@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V1.9 · Формула та фізичний процес · 75 формул</title><style>body{margin:0}/* Формула: чорне на білому, кожне число має власне місце. */
+#fm6-overlay{position:fixed;inset:0;background:#fff;color:#111;z-index:200000;display:none;flex-direction:column;font-family:Arial,"Segoe UI",sans-serif;line-height:1.2;box-sizing:border-box}
+#fm6-overlay.fm6-open{display:flex}#fm6-overlay *{box-sizing:border-box}#fm6-overlay button,#fm6-overlay select,#fm6-overlay input{font:inherit;color:#111}
+#fm6-overlay button{background:#fff;border:1px solid #999;border-radius:8px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+#fm6-overlay button:disabled{opacity:.48;cursor:default}#fm6-overlay button:hover:not(:disabled){background:#f1f1f1}
+#fm6-overlay .fm6-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px;padding:8px 14px;border-bottom:1px solid #ddd;flex-shrink:0;min-height:53px}
+#fm6-overlay .fm6-head-left{display:flex;gap:12px;align-items:center;flex-wrap:wrap}#fm6-overlay .fm6-head-left strong{font-size:18px}#fm6-overlay #fm6-name{font-size:13px;color:#666}
+#fm6-overlay .fm6-head-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap}#fm6-overlay #fm6-choice{max-width:330px;min-width:180px}
+#fm6-overlay select,#fm6-overlay input{background:#fff;border:1px solid #aaa;border-radius:6px;padding:7px;font-size:14px}
+#fm6-overlay .fm6-options{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid #e6e6e6;min-height:54px;flex-shrink:0;font-size:13px}
+#fm6-overlay .fm6-options label{display:flex;align-items:center;gap:5px}#fm6-overlay .fm6-options input{width:85px}#fm6-overlay #fm6-constant-fields{display:flex;flex-wrap:wrap;gap:8px}#fm6-overlay .fm6-quiet{font-size:12px}
+#fm6-overlay .fm6-stage{flex:1;min-height:0;overflow:auto;background:white;position:relative;scrollbar-color:#bbb #fff}
+#fm6-overlay .fm6-world{position:relative;min-height:500px;height:100%;margin:0 auto;overflow:hidden;background:#fff}
+#fm6-overlay .fm6-column-note{position:absolute;top:10px;left:50%;transform:translateX(-50%);font-size:13px;color:#666;white-space:nowrap}
+#fm6-overlay .fm6-tracks{position:absolute;inset:0;pointer-events:none}
+#fm6-overlay .fm6-track{position:absolute;top:calc(6.5% - 34px);height:26%;width:var(--fm6-slot,106px);transform:translateX(-50%);pointer-events:none}
+#fm6-overlay .fm6-track-title{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:14px;white-space:nowrap;font-weight:600;color:#777}
+#fm6-overlay .fm6-track-list{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;overflow:hidden;width:100%}
+#fm6-overlay .fm6-tick{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:32px;height:32px;padding:0 2px;background:white;font-variant-numeric:tabular-nums;font-size:var(--fm6-number-font,29px);font-weight:650;color:#111;white-space:nowrap;line-height:1}
+#fm6-overlay .fm6-tick.current{font-weight:850}#fm6-overlay .fm6-track-remaining{position:absolute;bottom:calc(100% + 29px);font-size:10px;color:#888;left:50%;transform:translateX(-50%);white-space:nowrap}
+#fm6-overlay .fm6-equation{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);display:flex;justify-content:center;align-items:center;white-space:nowrap;line-height:1.13;font-size:var(--fm6-font,64px);font-weight:650;font-variant-numeric:tabular-nums}
+#fm6-overlay .fm6-variable{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:var(--fm6-slot,94px);padding:0 4px;height:1.34em;text-align:center;flex-shrink:0;white-space:nowrap}
+#fm6-overlay .fm6-text{white-space:pre;flex-shrink:0}
+#fm6-overlay .fm6-cover{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;background:white;color:#111;font:inherit;z-index:2;opacity:0;pointer-events:none;white-space:nowrap}
+#fm6-overlay .fm6-cover.landed{opacity:1}#fm6-overlay .fm6-cover.flash{box-shadow:inset 0 -4px 0 #111}
+#fm6-overlay .fm6-fly{position:absolute;z-index:60;background:#fff;color:#111;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-variant-numeric:tabular-nums;pointer-events:none;transform-origin:center;will-change:transform,opacity;line-height:1;font-weight:650}
+#fm6-overlay .fm6-measurement{position:absolute;left:50%;top:calc(42% + 55px);transform:translateX(-50%);color:#555;font-size:clamp(12px,1.3vw,16px);background:white;text-align:center;max-width:85%;padding:3px 15px;white-space:nowrap}
+#fm6-overlay .fm6-table-title{position:absolute;top:58%;left:1.5%;width:17%;max-width:180px;white-space:normal;font-size:clamp(12px,1.4vw,16px);font-weight:650;color:#444;z-index:1;pointer-events:none}
+#fm6-overlay .fm6-table-title span{display:block;font-size:12px;font-weight:400;margin-top:6px;color:#666}
+#fm6-overlay .fm6-table{position:absolute;top:57%;left:0;right:0;bottom:1%;overflow:hidden;border-top:1px solid #ddd}
+#fm6-overlay .fm6-data-row{position:absolute;left:0;top:0;width:100%;transform:translateY(0px);display:block;white-space:nowrap;font-size:var(--fm6-number-font,29px);font-weight:600;font-variant-numeric:tabular-nums;height:var(--fm6-row-height,43px);line-height:1.1;border-bottom:1px solid #e7e7e7;will-change:transform}
+#fm6-overlay .fm6-data-row .fm6-variable{position:absolute;top:0;min-width:0;width:auto;padding:0;height:100%;display:flex;align-items:center;justify-content:center}
+#fm6-overlay .fm6-data-row .fm6-landing{visibility:hidden;display:flex;justify-content:center;align-items:center;width:100%;height:100%}
+#fm6-overlay .fm6-data-row .fm6-operator{position:absolute;top:0;height:100%;display:flex;justify-content:center;align-items:center;font-size:inherit;font-weight:500;white-space:pre;pointer-events:none}
+#fm6-overlay .fm6-footer{display:flex;flex-direction:column;border-top:1px solid #ddd;flex-shrink:0;padding:8px 10px 7px;background:#fff}
+#fm6-overlay .fm6-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+#fm6-overlay .fm6-actions button{min-width:128px;font-weight:600}#fm6-overlay .fm6-actions .fm6-primary{background:#111;color:#fff;border-color:#111}#fm6-overlay .fm6-actions .fm6-primary:hover:not(:disabled){background:#333}
+#fm6-overlay .fm6-actions label{display:flex;align-items:center;gap:5px;font-size:13px}
+#fm6-overlay .fm6-status{text-align:center;font-size:13px;min-height:20px;color:#555;margin-top:8px}
+#fm6-overlay .fm6-list-modal{position:absolute;inset:0;z-index:120;background:rgba(0,0,0,.32);display:flex;justify-content:center;align-items:center;padding:18px}
+#fm6-overlay .fm6-list-modal[hidden]{display:none}#fm6-overlay .fm6-list-modal section{background:white;border:1px solid #ddd;border-radius:12px;max-width:900px;width:100%;max-height:90%;overflow:hidden;display:flex;flex-direction:column}
+#fm6-overlay .fm6-list-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #ddd;gap:15px}
+#fm6-overlay .fm6-list-content{padding:12px 18px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+#fm6-overlay .fm6-list-content>div{min-width:0}#fm6-overlay .fm6-list-content ol{max-height:330px;overflow:auto;padding-left:30px;line-height:1.8}
+@media(max-width:760px){#fm6-overlay .fm6-head{padding:5px}#fm6-overlay .fm6-head-left strong{font-size:15px}#fm6-overlay #fm6-name{display:none}#fm6-overlay .fm6-head-right{width:100%}#fm6-overlay #fm6-choice{flex:1;min-width:100px;font-size:12px}#fm6-overlay .fm6-head-right button{padding:5px;font-size:12px}#fm6-overlay .fm6-options{padding:5px;font-size:11px;gap:6px}#fm6-overlay .fm6-options input{width:65px;padding:5px}#fm6-overlay .fm6-track{width:var(--fm6-slot,72px);top:calc(7% - 28px)}#fm6-overlay .fm6-tick{font-size:18px}#fm6-overlay .fm6-table-title{left:4px;top:55%;font-size:11px;max-width:65px}#fm6-overlay .fm6-actions{gap:4px}#fm6-overlay .fm6-actions button{min-width:0;flex:1;font-size:12px;padding:8px 5px}#fm6-overlay .fm6-actions label{font-size:11px}#fm6-overlay .fm6-status{font-size:11px}#fm6-overlay .fm6-measurement{font-size:11px;top:calc(42% + 43px)}}
+@media(prefers-reduced-motion:reduce){#fm6-overlay .fm6-fly{will-change:auto}}
+/* Компактне керування на телефоні: два повноцінні ряди, без накладання тексту. */
+@media(max-width:760px){
+ #fm6-overlay .fm6-footer{padding:5px 7px}
+ #fm6-overlay .fm6-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px;width:100%}
+ #fm6-overlay .fm6-actions button{width:100%;max-width:none;white-space:normal;min-height:34px;font-size:12px;line-height:1.1;padding:6px 4px;flex:none}
+ #fm6-overlay .fm6-actions label{grid-column:1/-1;justify-content:center}
+ #fm6-overlay .fm6-table-title{left:var(--fm6-label-x,5px);top:calc(57% - 25px);width:130px;max-width:130px;white-space:nowrap;font-size:11px}
+ #fm6-overlay .fm6-table-title span{display:inline;margin-left:5px;font-size:10px}
+ #fm6-overlay .fm6-status{font-size:11px;line-height:1.3}
+}
+
+#fm6-overlay .fm6-measurement{display:none}
+#fm6-overlay .fm6-column-note{display:none}
+@media(max-width:760px){#fm6-overlay .fm6-track-title,#fm6-overlay .fm6-column-note{display:none}}
+
+/* Числа не виходять за межі власних комірок. */
+#fm6-overlay .fm6-variable{flex:0 0 var(--fm6-slot,106px);width:var(--fm6-slot,106px);min-width:0;padding:0}
+#fm6-overlay .fm6-cover,#fm6-overlay .fm6-landing,#fm6-overlay .fm6-tick{overflow:hidden;box-sizing:border-box;white-space:nowrap;padding:0 3px;line-height:1.13}
+#fm6-overlay .fm6-cover{font-size:var(--fm6-fit-size,inherit);transform-origin:center}
+#fm6-overlay .fm6-data-row .fm6-variable{min-width:0;flex:none;overflow:hidden}
+#fm6-overlay .fm6-text{padding:0 2px}
+#fm6-overlay .fm6-fly{background:#fff;overflow:hidden;box-sizing:border-box;padding:0 3px;line-height:1.13}
+
+#fm6-close[hidden]{display:none!important}
+#fm6-overlay .fm6-main{flex:1;min-height:0;display:flex;overflow:hidden}
+#fm6-overlay .fm6-main .fm6-stage{flex:1 1 auto;min-width:0}
+#fm6-overlay .fm6-side{flex:0 0 330px;border-left:1px solid #ddd;background:#fff;padding:14px 15px;overflow:auto}
+#fm6-overlay .fm6-side-kicker{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#666;font-weight:700;margin-bottom:10px}
+#fm6-overlay .fm6-outbox{display:flex;align-items:center;gap:12px;border:1px solid #ddd;border-radius:14px;padding:12px 13px;background:#fafafa}
+#fm6-overlay .fm6-out-symbol{width:78px;height:78px;border-radius:20px;border:2px solid #111;display:grid;place-items:center;font-size:44px;font-weight:800;line-height:1;background:#fff;flex:0 0 78px}
+#fm6-overlay .fm6-out-label{font-size:12px;color:#666;margin-bottom:3px}
+#fm6-overlay .fm6-out-name{font-size:19px;font-weight:800;color:#111;line-height:1.15}
+#fm6-overlay .fm6-out-unit{font-size:12px;color:#666;margin-top:5px}
+#fm6-overlay .fm6-trend-badge{display:inline-flex;align-items:center;gap:7px;margin:12px 0 10px;padding:8px 12px;border-radius:999px;font-weight:800;font-size:18px;background:#f2f2f2;border:1px solid #d9d9d9}
+#fm6-overlay .fm6-trend-badge.up{background:#ecf8ef;border-color:#98c3a0;color:#1c6a30}
+#fm6-overlay .fm6-trend-badge.down{background:#fff2ef;border-color:#e2b0a7;color:#8b2f1f}
+#fm6-overlay .fm6-trend-badge.flat{background:#eff3f7;border-color:#c8d3dd;color:#41576d}
+#fm6-overlay .fm6-trend-sentence{font-size:14px;line-height:1.5;margin:8px 0 12px}
+#fm6-overlay .fm6-mini-card{border:1px solid #e1e1e1;border-radius:12px;padding:11px 12px;background:#fff;margin-top:10px}
+#fm6-overlay .fm6-mini-title{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#666;font-weight:700;margin-bottom:6px}
+#fm6-overlay .fm6-mini-value{font-size:15px;line-height:1.5}
+#fm6-overlay .fm6-side-note{font-size:12px;line-height:1.45;color:#555;margin-top:12px}
+@media(max-width:1080px){#fm6-overlay .fm6-main{flex-direction:column}#fm6-overlay .fm6-side{flex:none;border-left:0;border-top:1px solid #ddd;max-height:260px}}
+@media(max-width:760px){#fm6-overlay .fm6-side{padding:10px;max-height:none}#fm6-overlay .fm6-out-symbol{width:62px;height:62px;font-size:34px;border-radius:15px}#fm6-overlay .fm6-out-name{font-size:17px}#fm6-overlay .fm6-trend-badge{font-size:16px;padding:7px 10px}}
+
+#fm6-overlay .fm6-side{flex:0 0 215px;padding:10px 12px;display:flex;align-items:center;justify-content:center}
+#fm6-overlay .fm6-side-kicker,#fm6-overlay .fm6-outbox,#fm6-overlay .fm6-mini-card,#fm6-overlay .fm6-side-note,#fm6-overlay .fm6-trend-sentence{display:none!important}
+#fm6-overlay .fm6-trend-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;opacity:0;transform:translateY(10px) scale(.98);transition:opacity .45s ease, transform .45s ease;pointer-events:none}
+#fm6-overlay .fm6-trend-wrap.show{opacity:1;transform:translateY(0) scale(1)}
+#fm6-overlay .fm6-trend-wrap.hide{opacity:0;transform:translateY(-8px) scale(.98)}
+#fm6-overlay .fm6-out-symbol{width:88px;height:88px;border-radius:24px;font-size:50px}
+#fm6-overlay .fm6-trend-badge{margin:0;font-size:24px;padding:10px 16px;min-width:170px;justify-content:center;text-align:center}
+@media(max-width:1080px){#fm6-overlay .fm6-side{flex:none;min-height:150px;max-height:none}}
+@media(max-width:760px){#fm6-overlay .fm6-trend-badge{font-size:20px;min-width:145px}#fm6-overlay .fm6-out-symbol{width:72px;height:72px;font-size:40px}}
+
+#fm6-overlay .fm6-var-intro{display:flex;flex-direction:column;gap:3px;font-size:13px}
+#fm6-overlay .fm6-var-intro small{color:#666;font-size:11px}
+#fm6-overlay #fm6-variable-fields{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+#fm6-overlay .fm6-var-setting{display:flex;align-items:center;gap:8px;padding:6px 9px;border:1px solid #ccc;border-radius:8px;background:white;min-height:46px}
+#fm6-overlay .fm6-var-setting.selected{border:2px solid #1f5f9d;padding:5px 8px;background:#f1f7ff}
+#fm6-overlay .fm6-var-setting label{cursor:pointer;gap:6px;margin:0;white-space:nowrap}
+#fm6-overlay .fm6-var-setting input[type=radio]{width:18px;height:18px;accent-color:#1f5f9d;margin:0;cursor:pointer}
+#fm6-overlay .fm6-var-symbol{font-weight:750;font-size:19px}
+#fm6-overlay .fm6-var-kind{font-size:11px;color:#555;font-weight:500}
+#fm6-overlay .fm6-var-setting.selected .fm6-var-kind{color:#1f5f9d;font-weight:750}
+#fm6-overlay .fm6-var-setting input[type=number]{width:80px;min-width:0;padding:5px 6px}
+#fm6-overlay .fm6-var-unit{font-size:11px;color:#555;max-width:100px}
+#fm6-overlay .fm6-track.is-vary .fm6-tick{color:#1f5f9d}
+#fm6-overlay .fm6-track.is-vary .fm6-tick.current{background:#edf5ff;border-radius:6px}
+@media(max-width:760px){#fm6-overlay .fm6-var-intro{width:100%;flex-direction:row;align-items:center}#fm6-overlay .fm6-var-setting{min-height:36px;gap:5px}#fm6-overlay .fm6-var-setting input[type=number]{width:66px}#fm6-overlay .fm6-var-symbol{font-size:16px}}
+
+/* Ручна підстановка: активне лише нижнє число кожного стовпчика. */
+#fm6-overlay .fm6-tick.drag-ready{pointer-events:auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;border:1px solid #c9d5e0;border-radius:7px;box-shadow:0 1px 3px #0000000d;outline-offset:2px}
+#fm6-overlay .fm6-tick.drag-ready:focus-visible{outline:2px solid #2476cf}
+#fm6-overlay .fm6-tick.drag-ready:hover{border-color:#2476cf;background:#f1f7ff}
+#fm6-overlay .fm6-tick.drag-wait{opacity:.48}
+#fm6-overlay .fm6-variable.drag-target::after{content:'';position:absolute;inset:-4px;z-index:5;border:2px solid #3483d6;border-radius:12px;background:#a8d2ff30;pointer-events:none;animation:fm6-target-pulse 1.1s ease-in-out infinite;box-shadow:0 0 0 2px #3483d624}
+#fm6-overlay .fm6-variable.drag-target.drag-over::after{border-color:#21854c;background:#8fdfaa38;animation:none;transform:scale(1.03);box-shadow:0 0 0 4px #21854c20}
+@keyframes fm6-target-pulse{0%,100%{transform:scale(1);background:#a8d2ff24}50%{transform:scale(1.065);background:#a8d2ff50}}
+#fm6-overlay .fm6-hand-ghost{position:fixed;z-index:200010;pointer-events:none;display:flex;align-items:center;justify-content:center;background:#fff;color:#111;white-space:nowrap;overflow:hidden;line-height:1.13;font-weight:650;border-radius:6px;box-shadow:0 4px 14px #0002;user-select:none;will-change:left,top,width,height,font-size;}
+#fm6-overlay .fm6-hand-ghost.over{box-shadow:0 0 0 2px #21854c70}
+#fm6-overlay .fm6-hand-ghost.settle{box-shadow:none;border-radius:0}
+#fm6-overlay .fm6-drag-mode{font-size:12px;color:#1f5f9d;font-weight:700}
+@media(prefers-reduced-motion:reduce){#fm6-overlay .fm6-variable.drag-target::after{animation:none}}
+@media(max-width:1080px){#fm6-overlay .fm6-main .fm6-stage{min-height:0}#fm6-overlay .fm6-side{min-height:76px;height:76px;padding:5px}#fm6-overlay .fm6-trend-wrap{flex-direction:row;gap:10px}#fm6-overlay .fm6-out-symbol{width:56px;height:56px;font-size:32px;border-radius:12px}#fm6-overlay .fm6-trend-badge{font-size:18px;min-width:0;padding:6px 10px}}
+
+/* Рядок приймання: числа переносить сам учень. */
+#fm6-overlay .fm6-cover.table-ready{pointer-events:auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;outline:1px solid #c5d8e9;outline-offset:-3px;border-radius:7px}
+#fm6-overlay .fm6-cover.table-ready:hover,#fm6-overlay .fm6-cover.table-ready:focus-visible{outline:2px solid #3483d6;outline-offset:-3px}
+#fm6-overlay .fm6-data-row.table-entry .fm6-variable{overflow:visible;border:1px dashed #a7b8ca;border-radius:7px;background:#f8fbff;height:calc(100% - 4px);top:2px}
+#fm6-overlay .fm6-data-row.table-entry .fm6-variable.cell-filled{border-color:#b4c9b8;background:#fff}
+#fm6-overlay .fm6-data-row.table-entry .fm6-variable.drag-target::after{inset:0;border-radius:7px}
+#fm6-overlay .fm6-data-row.table-entry{z-index:2;background:white}
+
+/* Точковий графік: тільки завершені рядки таблиці. */
+#fm6-overlay .fm6-side{flex:0 0 clamp(300px,28vw,420px);min-width:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:8px;padding:12px 14px;overflow:auto;border-left:1px solid #ddd;max-height:none;height:auto}
+#fm6-overlay .fm6-trend-space{height:82px;flex:0 0 82px;display:flex;align-items:center;justify-content:center}
+#fm6-overlay .fm6-trend-wrap{flex-direction:row;gap:10px}
+#fm6-overlay .fm6-out-symbol{width:58px;height:58px;flex:0 0 58px;font-size:32px;border-radius:12px}
+#fm6-overlay .fm6-trend-badge{font-size:19px;min-width:0;padding:8px 10px}
+#fm6-overlay .point-graph{width:100%;min-width:0}
+#fm6-overlay .point-graph h2{font-size:18px;margin:0 0 4px;font-weight:700;letter-spacing:-.2px}
+#fm6-overlay .point-graph .pg-desc{font-size:12px;color:#666;margin:0 0 6px;line-height:1.35}
+#fm6-overlay #pg-svg{display:block;width:100%;height:auto;overflow:visible;font-family:Arial,"Segoe UI",sans-serif;touch-action:pan-y}
+#fm6-overlay .pg-latest{min-height:38px;font-size:14px;line-height:1.4;text-align:center;font-variant-numeric:tabular-nums;color:#222;margin:5px 0}
+#fm6-overlay .pg-count{font-size:12px;text-align:center;color:#666}
+#fm6-overlay .pg-dot{fill:#426b99;stroke:white;stroke-width:1.3}
+#fm6-overlay .pg-dot.pg-new{fill:#145fc0;stroke:white;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:pg-appear .5s ease-out both}
+@keyframes pg-appear{from{opacity:0;transform:scale(.1)}to{opacity:1;transform:scale(1)}}
+@media(max-width:1080px){#fm6-overlay .fm6-main{overflow:auto;flex-direction:column}#fm6-overlay .fm6-main .fm6-stage{flex:0 0 max(500px,65vh);min-height:500px}#fm6-overlay .fm6-side{flex:0 0 auto;min-height:0;height:auto;max-height:none;border-left:0;border-top:1px solid #ddd;align-items:center}#fm6-overlay .point-graph{max-width:480px}#fm6-overlay .fm6-trend-space{height:64px;flex-basis:64px}}
+@media(prefers-reduced-motion:reduce){#fm6-overlay .pg-dot.pg-new{animation:none}}
+
+#fm6-overlay .ph-tabs{display:flex;gap:5px;width:100%;flex:none}
+#fm6-overlay .ph-tabs button{flex:1;font-size:13px;white-space:normal;padding:7px 6px;font-weight:650}
+#fm6-overlay .ph-tabs button[aria-pressed=true]{background:#eaf2fc;color:#184f83;border-color:#85b0d6}
+#fm6-overlay .ph-model{width:100%;min-width:0;max-width:480px}
+#fm6-overlay .ph-model[hidden],#fm6-overlay .point-graph[hidden]{display:none!important}
+#fm6-overlay .ph-model h2{font-size:17px;margin:6px 0 4px}
+#fm6-overlay #ph-svg{display:block;width:100%;height:auto;max-height:220px;background:white;border:1px solid #e0e6ed;border-radius:9px;font-family:Arial,sans-serif}
+#fm6-overlay #ph-values{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0;font-size:12px}
+#fm6-overlay .ph-var{padding:5px 7px;border:1px solid #dbe2ea;border-radius:6px;background:#f8fafc;overflow-wrap:anywhere}
+#fm6-overlay .ph-var.active{background:#e7f1fc;border-color:#9bc1e2;color:#185796;font-weight:700}
+#fm6-overlay #ph-result{font-weight:800;font-size:26px;text-align:center;margin:7px 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#fm6-overlay #ph-note{font-size:12px;line-height:1.4;color:#516174;margin:8px 0}
+#fm6-overlay #ph-compare{font-size:12px;margin:7px 0}
+#fm6-overlay .ph-compare-row{display:grid;grid-template-columns:76px 1fr minmax(40px,auto);gap:6px;align-items:center;margin:5px 0}
+#fm6-overlay .ph-compare-row b{font-variant-numeric:tabular-nums;max-width:100px;overflow-wrap:anywhere}
+#fm6-overlay .ph-bar{height:12px;border-radius:3px;background:#edf1f6;overflow:hidden}
+#fm6-overlay .ph-bar i{display:block;height:100%;background:#a4b6ca;border-radius:3px}
+#fm6-overlay .ph-bar i.new{background:#286ca9;animation:ph-grow .55s ease-out both;transform-origin:left}
+@keyframes ph-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#fm6-overlay .ph-model small{color:#64748b}
+#fm6-overlay .fm6-trend-space{height:66px;flex-basis:66px}
+</style></head><body>
+<div id="fm6-overlay" role="main" aria-label="Знайомство з формулою" aria-hidden="true">
+ <header class="fm6-head">
+  <div class="fm6-head-left"><strong>V1.9 · Формула та фізичний процес</strong><span id="fm6-name">Закон Ома</span></div>
+  <div class="fm6-head-right"><select id="fm6-choice" aria-label="Виберіть формулу"></select><button id="fm6-full">⛶ На весь екран</button><button id="fm6-close" hidden>✕</button></div>
+ </header>
+ <div class="fm6-options">
+  <div class="fm6-var-intro"><strong>Яку величину змінюємо?</strong><small>Одна +1, решта сталі</small></div>
+  <div id="fm6-variable-fields" role="radiogroup" aria-label="Вибір змінної величини"></div>
+  <button id="fm6-list" class="fm6-quiet">Числові ряди: 100 значень</button>
+ </div>
+ <div class="fm6-main"><div class="fm6-stage" id="fm6-stage"><div class="fm6-world" id="fm6-world">
+  <div class="fm6-column-note">Кожен стовпчик чисел стоїть точно над своєю буквою</div>
+  <div id="fm6-tracks" class="fm6-tracks"></div>
+  <div class="fm6-equation" id="fm6-equation" aria-label="Формула"></div>
+  <div id="fm6-measurement" class="fm6-measurement">Спочатку число закриє букву праворуч</div>
+  <div class="fm6-table-title">Таблиця результатів <span id="fm6-counter">0 рядків</span></div>
+  <div id="fm6-table" class="fm6-table" aria-label="Підставлені значення"></div>
+ </div></div>
+ <aside class="fm6-side" aria-label="Графік результатів та напрям зміни">
+  <div class="fm6-trend-space"><div class="fm6-trend-wrap" id="fm6-trend-wrap">
+    <div class="fm6-out-symbol" id="fm6-out-symbol">U</div>
+    <div class="fm6-trend-badge flat" id="fm6-trend-badge">Зростає ↑</div>
+  </div></div>
+  <nav class="ph-tabs" aria-label="Вигляд правої панелі"><button id="ph-model-tab" aria-pressed="true">Фізичний процес</button><button id="ph-graph-tab" aria-pressed="false">Точковий графік</button></nav>
+  <section class="ph-model" id="ph-model"><h2 id="ph-title">Фізичний процес</h2><svg id="ph-svg" viewBox="0 0 360 180" role="img" aria-label="Умовна модель фізичного явища"></svg><div id="ph-values"></div><div id="ph-result"></div><div id="ph-compare"></div><p id="ph-note"></p></section>
+  <section class="point-graph" id="ph-graph" aria-label="Точковий графік" hidden>
+   <h2 id="pg-title">Графік залежності</h2>
+   <p class="pg-desc" id="pg-fixed"></p>
+   <svg id="pg-svg" viewBox="0 0 360 310" role="img" aria-label="Точковий графік завершених обчислень"></svg>
+   <div id="pg-latest" class="pg-latest" aria-live="polite">Завершіть перший рядок таблиці.</div>
+   <div id="pg-count" class="pg-count">Точок: 0</div>
+  </section>
+ </aside></div>
+ <footer class="fm6-footer">
+  <div class="fm6-actions"><button id="fm6-step" class="fm6-primary">↓ Підставити числа</button><button id="fm6-auto">▶ Автоматично</button><button id="fm6-pause">Ⅱ Зупинити</button><button id="fm6-reset">↻ Спочатку</button><label>Швидкість <select id="fm6-speed"><option value="0.75">Повільно</option><option value="1" selected>Звичайно</option><option value="1.6">Швидко</option></select></label></div>
+  <div class="fm6-status" id="fm6-status" aria-live="polite">Перетягніть нижнє число зі стовпчика на його букву.</div>
+ </footer>
+ <div id="fm6-list-modal" class="fm6-list-modal" hidden><section><div class="fm6-list-head"><strong>Числа над формулою — перші 100 кроків</strong><button id="fm6-list-close">Закрити ✕</button></div><div id="fm6-list-content" class="fm6-list-content"></div></section></div>
+</div>
+
+<script>
+// Знайомство з формулою. Кожна формула — дані + функція обчислення без eval.
+const FORMULAS=[];
+function F(group,title,notation,out,unit,inputs,calc,note='',varyKey=null){
+ const id='f'+(FORMULAS.length+1);
+ FORMULAS.push({id,group,title,notation,out,unit,inputs:inputs.map(([k,name,u,def,seq])=>({k,name,u,def,seq})),calc,note,varyKey:varyKey||inputs[inputs.length-1][0]});
+}
+const pi=Math.PI, sinD=a=>Math.sin(a*pi/180),cosD=a=>Math.cos(a*pi/180),toDeg=a=>a*180/pi;
+// 1. Постійний струм
+F('Постійний струм','Закон Ома: знаходимо напругу','U = I · R','U','В', [['I','Сила струму','А',5,[1,2,3,4,5,6]],['R','Опір','Ом',2,[2,3,4,5,6,8,10]]],v=>v.I*v.R,'Для ділянки кола за сталого опору провідника.','R');
+F('Постійний струм','Закон Ома: знаходимо силу струму','I = U / R','I','А',[['U','Напруга','В',12,[3,6,9,12,15,18]],['R','Опір','Ом',4,[1,2,3,4,6,8]]],v=>v.U/v.R,'Опір має бути більший за нуль.','U');
+F('Постійний струм','Закон Ома: знаходимо опір','R = U / I','R','Ом',[['U','Напруга','В',12,[3,6,9,12,18,24]],['I','Сила струму','А',2,[0.5,1,1.5,2,3,4]]],v=>v.U/v.I,'Сила струму не може дорівнювати нулю в цьому розрахунку.','I');
+F('Постійний струм','Визначення сили струму','I = q / t','I','А',[['q','Електричний заряд','Кл',12,[2,4,6,8,10,12]],['t','Час','с',3,[1,2,3,4,5,6]]],v=>v.q/v.t,'Середня сила струму за час t.','q');
+F('Постійний струм','Заряд, що пройшов через провідник','q = I · t','q','Кл',[['I','Сила струму','А',2,[0.5,1,2,3,4,5]],['t','Час','с',5,[1,2,3,4,5,6]]],v=>v.I*v.t,'Для сталого струму.','t');
+F('Постійний струм','Опір провідника','R = ρ · l / S','R','Ом',[['ρ','Питомий опір','Ом·мм²/м',0.017,[0.017,0.028,0.1,0.5]],['l','Довжина','м',10,[5,10,15,20,25]],['S','Площа перерізу','мм²',1,[0.5,1,1.5,2,2.5]]],v=>v['ρ']*v.l/v.S,'Тут питомий опір задано в Ом·мм²/м, тому площа у мм².','l');
+F('Постійний струм','Площа круглого поперечного перерізу','S = π · d² / 4','S','мм²',[['d','Діаметр','мм',1,[0.4,0.6,0.8,1,1.2,1.4]]],v=>pi*v.d*v.d/4,'Для круглого поперечного перерізу.','d');
+F('Постійний струм','Послідовне з’єднання: опір','R = R₁ + R₂','R','Ом',[['R₁','Перший опір','Ом',4,[1,2,3,4,5,6]],['R₂','Другий опір','Ом',6,[1,2,3,4,5,6,7]]],v=>v['R₁']+v['R₂'],'Два резистори з’єднані послідовно.','R₂');
+F('Постійний струм','Паралельне з’єднання: опір','R = R₁ · R₂ / (R₁ + R₂)','R','Ом',[['R₁','Перший опір','Ом',6,[2,4,6,8,10,12]],['R₂','Другий опір','Ом',6,[2,4,6,8,10,12]]],v=>v['R₁']*v['R₂']/(v['R₁']+v['R₂']),'Два додатні опори, з’єднані паралельно.','R₂');
+F('Постійний струм','Послідовне з’єднання: напруга','U = U₁ + U₂','U','В',[['U₁','Напруга на першому','В',4,[1,2,3,4,5,6]],['U₂','Напруга на другому','В',6,[1,2,3,4,5,6]]],v=>v['U₁']+v['U₂'],'Сума падінь напруг на послідовних ділянках.','U₂');
+F('Постійний струм','Паралельне з’єднання: струм','I = I₁ + I₂','I','А',[['I₁','Струм у першій гілці','А',2,[1,2,3,4,5]],['I₂','Струм у другій гілці','А',3,[1,2,3,4,5]]],v=>v['I₁']+v['I₂'],'Струми в гілках додаються.','I₂');
+F('Постійний струм','Електрична потужність','P = U · I','P','Вт',[['U','Напруга','В',12,[3,6,9,12,15,18]],['I','Сила струму','А',2,[0.5,1,1.5,2,2.5,3]]],v=>v.U*v.I,'Для постійного струму.','I');
+F('Постійний струм','Потужність на резисторі','P = I² · R','P','Вт',[['I','Сила струму','А',2,[0.5,1,1.5,2,2.5,3]],['R','Опір','Ом',4,[1,2,3,4,5,6]]],v=>v.I*v.I*v.R,'Для резистора, який підпорядковується закону Ома.','I');
+F('Постійний струм','Потужність через напругу','P = U² / R','P','Вт',[['U','Напруга','В',12,[3,6,9,12,15,18]],['R','Опір','Ом',4,[2,3,4,5,6,8]]],v=>v.U*v.U/v.R,'Для сталого опору.','U');
+F('Постійний струм','Робота електричного струму','A = U · I · t','A','Дж',[['U','Напруга','В',12,[6,9,12,15]],['I','Сила струму','А',2,[1,2,3]],['t','Час','с',10,[2,4,6,8,10]]],v=>v.U*v.I*v.t,'Для незмінних напруги та струму.','t');
+F('Постійний струм','Закон Джоуля — Ленца','Q = I² · R · t','Q','Дж',[['I','Сила струму','А',2,[1,2,3,4]],['R','Опір','Ом',5,[2,4,6,8]],['t','Час','с',10,[1,2,3,4,5]]],v=>v.I*v.I*v.R*v.t,'Кількість теплоти за незмінного струму.','t');
+F('Постійний струм','Закон Ома для повного кола','I = ℰ / (R + r)','I','А',[['ℰ','ЕРС джерела','В',12,[3,6,9,12,15]],['R','Зовнішній опір','Ом',4,[2,4,6,8,10]],['r','Внутрішній опір','Ом',2,[1,2,3,4,5]]],v=>v['ℰ']/(v.R+v.r),'Ідеалізоване джерело з постійним внутрішнім опором.','R');
+F('Постійний струм','Напруга на клемах джерела','U = ℰ − I · r','U','В',[['ℰ','ЕРС джерела','В',12,[6,9,12,15]],['I','Сила струму','А',2,[0.5,1,1.5,2,2.5,3]],['r','Внутрішній опір','Ом',1,[0.5,1,1.5,2]]],v=>v['ℰ']-v.I*v.r,'Для джерела, що віддає струм в зовнішнє коло.','I');
+F('Постійний струм','ККД джерела струму','η = R / (R + r) · 100%','η','%',[['R','Зовнішній опір','Ом',5,[1,2,3,4,5,8]],['r','Внутрішній опір','Ом',1,[0.5,1,1.5,2]]],v=>100*v.R/(v.R+v.r),'Модель джерела з внутрішнім опором.','R');
+F('Постійний струм','Залежність опору від температури','R = R₀ · (1 + α·Δt)','R','Ом',[['R₀','Початковий опір','Ом',10,[5,10,15,20]],['α','Температурний коефіцієнт','1/°C',0.004,[0.003,0.004,0.005]],['Δt','Зміна температури','°C',20,[0,10,20,30,40,50]]],v=>v['R₀']*(1+v['α']*v['Δt']),'Лінійне наближення для металу в помірному інтервалі температур.','Δt');
+F('Постійний струм','Електроліз: маса осаду','m = k · I · t','m','мг',[['k','Електрохімічний еквівалент','мг/Кл',0.329,[0.329,0.372,0.5]],['I','Сила струму','А',2,[1,2,3,4]],['t','Час','с',60,[30,60,90,120,150,180]]],v=>v.k*v.I*v.t,'Для виходу за струмом 100%; k виражено в мг/Кл.','t');
+F('Постійний струм','Електроліз: електрохімічний еквівалент','k = M / (z · F)','k','мг/Кл',[['M','Молярна маса','г/моль',63.55,[27,55.85,63.55,65.38]],['z','Число електронів','',2,[1,2,3,4]]],v=>1000*v.M/(v.z*96485),'F = 96485 Кл/моль. Результат в мг/Кл.','z');
+F('Постійний струм','Густина струму','j = I / S','j','А/мм²',[['I','Сила струму','А',2,[1,2,3,4,5]],['S','Площа перерізу','мм²',1,[0.5,1,1.5,2,2.5]]],v=>v.I/v.S,'Середня густина струму за рівномірного розподілу.','S');
+// 2. Магнітне поле та індукція
+F('Електромагнетизм','Сила Ампера','F = B · I · l · sin α','F','Н',[['B','Магнітна індукція','Тл',0.5,[0.1,0.3,0.5,0.7,1]],['I','Сила струму','А',2,[1,2,3,4,5]],['l','Довжина провідника','м',0.5,[0.2,0.4,0.6,0.8]],['α','Кут','°',90,[0,30,45,60,90]]],v=>v.B*v.I*v.l*sinD(v['α']),'Модуль сили для прямого провідника в однорідному полі.','I');
+F('Електромагнетизм','Сила Лоренца','F = |q| · v · B · sin α','F','Н',[['q','Модуль заряду','мкКл',2,[1,2,3,4,5]],['v','Швидкість','м/с',100,[50,100,150,200]],['B','Магнітна індукція','Тл',0.5,[0.1,0.3,0.5,0.7]],['α','Кут','°',90,[0,30,45,60,90]]],v=>Math.abs(v.q)*1e-6*v.v*v.B*sinD(v['α']),'q вводимо у мкКл, для розрахунку переводимо в Кл; показано модуль сили.','B');
+F('Електромагнетизм','Радіус руху частинки в магнітному полі','r = m · v / (|q| · B)','r','м',[['m','Маса частинки','мг',1,[0.5,1,1.5,2]],['v','Швидкість','м/с',100,[50,100,150,200]],['q','Модуль заряду','мкКл',2,[1,2,3,4]],['B','Магнітна індукція','Тл',0.5,[0.2,0.4,0.6,0.8]]],v=>v.m*1e-6*v.v/(Math.abs(v.q)*1e-6*v.B),'Для швидкості, перпендикулярної B; маса в мг, заряд у мкКл.','B');
+F('Електромагнетизм','Магнітний потік','Φ = B · S · cos α','Φ','Вб',[['B','Магнітна індукція','Тл',0.5,[0.1,0.3,0.5,0.7]],['S','Площа','м²',0.2,[0.1,0.2,0.3]],['α','Кут між B і нормаллю','°',0,[0,15,30,45,60,90]]],v=>v.B*v.S*cosD(v['α']),'Кут вимірюється між вектором B і нормаллю до площини.','α');
+F('Електромагнетизм','Закон Фарадея: модуль ЕРС','|ℰ| = N · |ΔΦ| / Δt','|ℰ|','В',[['N','Кількість витків','',100,[20,50,100,150]],['ΔΦ','Зміна потоку','Вб',0.04,[0.01,0.02,0.03,0.04]],['Δt','Інтервал часу','с',2,[0.5,1,1.5,2,3]]],v=>v.N*Math.abs(v['ΔΦ'])/v['Δt'],'Показано модуль ЕРС; знак визначають за правилом Ленца.','Δt');
+F('Електромагнетизм','ЕРС самоіндукції: модуль','|ℰₛ| = L · |ΔI| / Δt','|ℰₛ|','В',[['L','Індуктивність','Гн',0.2,[0.1,0.2,0.3,0.4]],['ΔI','Зміна струму','А',2,[1,2,3,4]],['Δt','Час зміни','с',1,[0.2,0.4,0.6,0.8,1]]],v=>v.L*Math.abs(v['ΔI'])/v['Δt'],'Показано модуль; знак ЕРС самоіндукції протидіє зміні струму.','Δt');
+F('Електромагнетизм','Енергія магнітного поля котушки','W = L · I² / 2','W','Дж',[['L','Індуктивність','Гн',0.2,[0.1,0.2,0.3,0.4]],['I','Сила струму','А',2,[1,2,3,4,5]]],v=>v.L*v.I*v.I/2,'Для лінійної котушки.','I');
+F('Електромагнетизм','Індуктивність за потокозчепленням','L = N · Φ / I','L','Гн',[['N','Кількість витків','',100,[50,100,150,200]],['Φ','Потік через виток','Вб',0.002,[0.001,0.002,0.003]],['I','Сила струму','А',2,[1,2,3,4]]],v=>v.N*v['Φ']/v.I,'За сталих властивостей магнітного кола.','I');
+F('Електромагнетизм','Поле біля довгого прямого провідника','B = μ₀ · I / (2πr)','B','мкТл',[['I','Сила струму','А',5,[1,2,3,4,5,6]],['r','Відстань','см',2,[1,2,3,4,5,6]]],v=>4*pi*1e-7*v.I/(2*pi*(v.r/100))*1e6,'Для довгого прямого провідника у вакуумі; B у мкТл.','r');
+// 3. Коливання і хвилі
+F('Коливання та хвилі','Період коливань','T = t / N','T','с',[['t','Час','с',20,[10,15,20,25,30]],['N','Кількість коливань','',5,[1,2,3,4,5,10]]],v=>v.t/v.N,'Середній період N коливань.','N');
+F('Коливання та хвилі','Частота коливань','f = 1 / T','f','Гц',[['T','Період','с',0.5,[0.1,0.2,0.25,0.5,1,2]]],v=>1/v.T,'Частота — кількість коливань за секунду.','T');
+F('Коливання та хвилі','Період за частотою','T = 1 / f','T','с',[['f','Частота','Гц',2,[1,2,4,5,10]]],v=>1/v.f,'Обернена залежність.','f');
+F('Коливання та хвилі','Циклічна частота','ω = 2πf','ω','рад/с',[['f','Частота','Гц',2,[1,2,3,4,5,10]]],v=>2*pi*v.f,'Циклічна частота вимірюється в радіанах за секунду.','f');
+F('Коливання та хвилі','Заряд конденсатора','q = C · U','q','мКл',[['C','Ємність','мкФ',100,[50,100,150,200]],['U','Напруга','В',10,[2,4,6,8,10]]],v=>v.C*v.U/1000,'C у мкФ, q результат у мКл.','U');
+F('Коливання та хвилі','Енергія конденсатора','W = C · U² / 2','W','мДж',[['C','Ємність','мкФ',100,[50,100,150,200]],['U','Напруга','В',10,[2,4,6,8,10]]],v=>v.C*1e-6*v.U*v.U/2*1000,'C у мкФ; W результат у мДж.','U');
+F('Коливання та хвилі','Період контуру (Томсона)','T = 2π√(L · C)','T','мс',[['L','Індуктивність','Гн',0.1,[0.05,0.1,0.15,0.2]],['C','Ємність','мкФ',100,[25,50,75,100,150]]],v=>2*pi*Math.sqrt(v.L*v.C*1e-6)*1000,'Ідеальний коливальний контур. Ємність — у мкФ.','C');
+F('Коливання та хвилі','Частота коливального контуру','f = 1 / (2π√(LC))','f','Гц',[['L','Індуктивність','Гн',0.1,[0.05,0.1,0.15,0.2]],['C','Ємність','мкФ',100,[25,50,75,100,150]]],v=>1/(2*pi*Math.sqrt(v.L*v.C*1e-6)),'Ідеальний LC-контур.','C');
+F('Коливання та хвилі','Діюча напруга синусоїдального струму','U = Uₘ / √2','U','В',[['Uₘ','Амплітуда напруги','В',310,[100,150,200,250,310]]],v=>v['Uₘ']/Math.sqrt(2),'Для синусоїдальної напруги.','Uₘ');
+F('Коливання та хвилі','Діюча сила синусоїдального струму','I = Iₘ / √2','I','А',[['Iₘ','Амплітуда струму','А',5,[1,2,3,4,5]]],v=>v['Iₘ']/Math.sqrt(2),'Для синусоїдального струму.','Iₘ');
+F('Коливання та хвилі','Індуктивний опір','Xₗ = 2π f L','Xₗ','Ом',[['f','Частота','Гц',50,[10,20,30,40,50,60]],['L','Індуктивність','Гн',0.1,[0.05,0.1,0.15,0.2]]],v=>2*pi*v.f*v.L,'Для котушки при синусоїдальному струмі.','f');
+F('Коливання та хвилі','Ємнісний опір','X꜀ = 1 / (2π f C)','X꜀','Ом',[['f','Частота','Гц',50,[10,20,30,40,50,60]],['C','Ємність','мкФ',100,[25,50,75,100,150]]],v=>1/(2*pi*v.f*v.C*1e-6),'C вводимо в мкФ; у розрахунку переводимо в фаради.','f');
+F('Коливання та хвилі','Повний опір RLC-кола','Z = √(R² + (Xₗ − X꜀)²)','Z','Ом',[['R','Активний опір','Ом',10,[5,10,15,20]],['Xₗ','Індуктивний опір','Ом',30,[10,20,30,40]],['X꜀','Ємнісний опір','Ом',20,[5,10,15,20,30]]],v=>Math.sqrt(v.R*v.R+Math.pow(v['Xₗ']-v['X꜀'],2)),'Для послідовного RLC-кола за синусоїдального струму.','X꜀');
+F('Коливання та хвилі','Діюча сила струму в колі змінного струму','I = U / Z','I','А',[['U','Діюча напруга','В',220,[50,100,150,200,220]],['Z','Повний опір','Ом',100,[50,100,150,200]]],v=>v.U/v.Z,'Для діючих значень напруги і струму.','U');
+F('Коливання та хвилі','Максимальна ЕРС генератора','ℰₘ = N · B · S · ω','ℰₘ','В',[['N','Кількість витків','',100,[50,100,150]],['B','Магнітна індукція','Тл',0.5,[0.2,0.4,0.6]],['S','Площа витка','м²',0.01,[0.005,0.01,0.015]],['ω','Циклічна частота','рад/с',10,[5,10,15,20]]],v=>v.N*v.B*v.S*v['ω'],'Ідеалізований генератор з рівномірним обертанням.','ω');
+F('Коливання та хвилі','Трансформатор: вихідна напруга','U₂ = U₁ · N₂ / N₁','U₂','В',[['U₁','Первинна напруга','В',100,[50,100,150,200]],['N₁','Первинні витки','',100,[50,100,150,200]],['N₂','Вторинні витки','',200,[50,100,150,200,250]]],v=>v['U₁']*v['N₂']/v['N₁'],'Ідеальний трансформатор змінного струму.','N₂');
+F('Коливання та хвилі','Довжина електромагнітної хвилі','λ = c / f','λ','м',[['f','Частота','МГц',100,[10,20,50,100,200,500]]],v=>300/v.f,'У вакуумі c ≈ 300 млн м/с; частоту введено в МГц.','f');
+F('Коливання та хвилі','Частота хвилі за довжиною','f = c / λ','f','МГц',[['λ','Довжина хвилі','м',3,[0.5,1,2,3,5,10]]],v=>300/v['λ'],'У вакуумі, c ≈ 300 млн м/с.','λ');
+// 4. Оптика
+F('Оптика','Закон відбивання світла','β = α','β','°',[['α','Кут падіння','°',30,[0,15,30,45,60,75]]],v=>v['α'],'Кути відраховують від нормалі до поверхні.','α');
+F('Оптика','Показник заломлення','n = c / v','n','',[['v','Швидкість світла в середовищі','млн м/с',200,[150,180,200,220,250]]],v=>300/v.v,'c ≈ 300 млн м/с, n — абсолютний показник заломлення.','v');
+F('Оптика','Закон Снеліуса: кут заломлення','β = arcsin(n₁ sin α / n₂)','β','°',[['n₁','Показник першого середовища','',1,[1,1.2,1.33]],['n₂','Показник другого середовища','',1.5,[1.33,1.5,1.6]],['α','Кут падіння','°',30,[0,10,20,30,40,50,60]]],v=>toDeg(Math.asin(v['n₁']*sinD(v['α'])/v['n₂'])),'Якщо аргумент arcsin виходить за межі [−1;1], заломлений промінь не існує: повне внутрішнє відбивання.','α');
+F('Оптика','Граничний кут повного внутрішнього відбивання','αгр = arcsin(n₂ / n₁)','αгр','°',[['n₁','Оптично густіше середовище','',1.5,[1.4,1.5,1.6,1.7]],['n₂','Менший показник заломлення','',1,[1,1.1,1.2,1.3]]],v=>toDeg(Math.asin(v['n₂']/v['n₁'])),'Можливо лише коли n₁ > n₂.','n₁');
+F('Оптика','Оптична сила лінзи','D = 1 / F','D','дптр',[['F','Фокусна відстань','м',0.5,[0.1,0.2,0.25,0.5,1,2]]],v=>1/v.F,'Для збиральної лінзи F додатна, для розсіювальної від’ємна.','F');
+F('Оптика','Фокусна відстань за оптичною силою','F = 1 / D','F','м',[['D','Оптична сила','дптр',2,[0.5,1,2,3,4,5]]],v=>1/v.D,'D у діоптріях.','D');
+F('Оптика','Формула тонкої лінзи: відстань до зображення','b = aF / (a − F)','b','м',[['a','Відстань до предмета','м',1,[0.3,0.4,0.5,0.6,0.8,1]],['F','Фокусна відстань','м',0.2,[0.1,0.15,0.2,0.25]]],v=>v.a*v.F/(v.a-v.F),'Для дійсного предмета й збиральної лінзи, коли a > F.','a');
+F('Оптика','Лінійне збільшення лінзи (модуль)','Γ = |b / a|','Γ','',[['a','Відстань до предмета','м',0.5,[0.3,0.4,0.5,0.6]],['b','Відстань до зображення','м',0.2,[0.1,0.2,0.3,0.4,0.5]]],v=>Math.abs(v.b/v.a),'Показано модуль лінійного збільшення.','b');
+F('Оптика','Довжина хвилі через швидкість і частоту','λ = v / f','λ','м',[['v','Швидкість хвилі','м/с',200,[100,150,200,250]],['f','Частота','Гц',100,[20,40,50,100,200]]],v=>v.v/v.f,'Хвилі поширюються в одному середовищі.','f');
+F('Оптика','Умова максимуму дифракційної ґратки','sin θ = m · λ / d','sin θ','',[['m','Порядок максимуму','',1,[1,2,3]],['λ','Довжина хвилі','нм',500,[400,450,500,550,600]],['d','Період ґратки','мкм',2,[1,2,3,4]]],v=>v.m*v['λ']/(v.d*1000),'Результат має бути від −1 до 1; λ у нм, d у мкм.','λ');
+F('Оптика','Кут дифракційного максимуму','θ = arcsin(m · λ / d)','θ','°',[['m','Порядок максимуму','',1,[1,2]],['λ','Довжина хвилі','нм',500,[400,450,500,550,600]],['d','Період ґратки','мкм',2,[1,2,3,4]]],v=>toDeg(Math.asin(v.m*v['λ']/(v.d*1000))),'Лише якщо |mλ/d| ≤ 1.','λ');
+F('Оптика','Відстань між інтерференційними смугами','Δx = λ · L / d','Δx','мм',[['λ','Довжина хвилі','нм',500,[400,450,500,550,600]],['L','Відстань до екрана','м',2,[1,1.5,2,2.5]],['d','Відстань між щілинами','мм',0.5,[0.3,0.4,0.5,0.6,0.8]]],v=>v['λ']*1e-9*v.L/(v.d*1e-3)*1000,'Для досліду Юнга за малих кутів.','λ');
+// 5. Квантова та ядерна фізика
+F('Квантова та ядерна фізика','Енергія фотона за частотою','E = h · f','E','еВ',[['f','Частота','10¹⁴ Гц',5,[4,4.5,5,5.5,6,7]]],v=>4.1356677e-15*v.f*1e14,'h = 4,136·10⁻¹⁵ еВ·с; f задаємо в 10¹⁴ Гц.','f');
+F('Квантова та ядерна фізика','Енергія фотона за довжиною хвилі','E ≈ 1240 / λ','E','еВ',[['λ','Довжина хвилі','нм',500,[400,450,500,550,600,650,700]]],v=>1240/v['λ'],'Наближена формула: енергія в еВ, довжина хвилі в нм.','λ');
+F('Квантова та ядерна фізика','Фотоефект: максимальна кінетична енергія','Eₖ = E − Aвих','Eₖ','еВ',[['E','Енергія фотона','еВ',4,[2,3,4,5,6]],['Aвих','Робота виходу','еВ',2,[1,1.5,2,2.5,3]]],v=>Math.max(0,v.E-v['Aвих']),'За E < Aвих фотоефект не відбувається; нуль означає, що електрони не вилітають.','E');
+F('Квантова та ядерна фізика','Затримувальна напруга фотоефекту','Uз = Eₖ / e','Uз','В',[['Eₖ','Максимальна кінетична енергія','еВ',2,[0.5,1,1.5,2,3,4]]],v=>v['Eₖ'],'Числове значення вольтів дорівнює енергії в еВ для заряду електрона.','Eₖ');
+F('Квантова та ядерна фізика','Енергії рівнів атома водню','Eₙ = −13,6 / n²','Eₙ','еВ',[['n','Номер рівня','',1,[1,2,3,4,5,6]]],v=>-13.6/(v.n*v.n),'Модель Бора для атома водню.','n');
+F('Квантова та ядерна фізика','Масове число атомного ядра','A = Z + N','A','',[['Z','Число протонів','',6,[1,2,3,4,5,6]],['N','Число нейтронів','',6,[1,2,3,4,5,6,7]]],v=>v.Z+v.N,'Масове число — загальна кількість нуклонів.','N');
+F('Квантова та ядерна фізика','Енергія зв’язку через дефект маси','Eзв ≈ 931,5 · Δm','Eзв','МеВ',[['Δm','Дефект маси','а. о. м.',0.02,[0.005,0.01,0.015,0.02,0.025]]],v=>931.5*v['Δm'],'1 а. о. м.·c² ≈ 931,5 МеВ.','Δm');
+F('Квантова та ядерна фізика','Питома енергія зв’язку','ε = Eзв / A','ε','МеВ/нуклон',[['Eзв','Енергія зв’язку','МеВ',56,[20,30,40,50,60]],['A','Кількість нуклонів','',7,[4,5,6,7,8]]],v=>v['Eзв']/v.A,'Енергія зв’язку, поділена на число нуклонів.','Eзв');
+F('Квантова та ядерна фізика','Радіоактивний розпад','N = N₀ · 2^(−t/T)','N','ядер',[['N₀','Початкова кількість ядер','ядер',1000,[100,500,1000,2000]],['t','Минув час','діб',4,[0,2,4,6,8,10,12]],['T','Період напіврозпаду','діб',2,[1,2,3,4,5]]],v=>v['N₀']*Math.pow(2,-v.t/v.T),'Обчислюється очікувана кількість ядер; для малого N випадкові відхилення суттєві.','t');
+F('Квантова та ядерна фізика','Стала радіоактивного розпаду','λ = ln 2 / T','λ','1/с',[['T','Період напіврозпаду','с',10,[2,4,6,8,10,20]]],v=>Math.log(2)/v.T,'Період напіврозпаду задано в секундах.','T');
+F('Квантова та ядерна фізика','Активність радіонукліда','A = λ · N','A','Бк',[['λ','Стала розпаду','1/с',0.02,[0.01,0.02,0.03,0.04]],['N','Кількість ядер','ядер',1000,[100,200,500,1000]]],v=>v['λ']*v.N,'Бк = 1 розпад за секунду в середньому.','N');
+F('Квантова та ядерна фізика','Поглинута доза','D = E / m','D','Гр',[['E','Поглинута енергія','Дж',2,[1,2,3,4]],['m','Маса речовини','кг',4,[1,2,3,4,5]]],v=>v.E/v.m,'1 Гр = 1 Дж/кг.','E');
+F('Квантова та ядерна фізика','Еквівалентна доза','H = D · wᵣ','H','Зв',[['D','Поглинута доза','Гр',0.1,[0.01,0.02,0.05,0.1,0.2]],['wᵣ','Радіаційний ваговий коефіцієнт','',1,[1,2,5,10,20]]],v=>v.D*v['wᵣ'],'Спрощена модель для одного виду випромінювання; ризик залежить і від інших факторів.','wᵣ');
+
+/* Знайомство з формулою: один рушій для всіх записів FORMULAS.
+   Жодного eval; кожна формула користується власною перевіреною функцією calc. */
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const root=$('fm6-overlay'), stage=$('fm6-stage'), world=$('fm6-world'), eq=$('fm6-equation'), tracks=$('fm6-tracks'), table=$('fm6-table');
+const buttons={step:$('fm6-step'),auto:$('fm6-auto'),pause:$('fm6-pause'),reset:$('fm6-reset')};
+let formula=FORMULAS[0], vary='I', start=1, step=1, fixed={}, index=0, mode='empty', busy=false, paused=false, automatic=false, resumeAuto=false, epoch=0, animations=[], rows=[], clock=null, waiters=[], tokenSpans=[], sourceNodes={}, coverMap={};
+let allKeys=[],rhsKeys=[],slots=[],fontSize=56,slotWidth=94,rowHeight=43;
+let drag=null, placed=new Set(), manualCycle=false, entryRow=null, tablePlaced=new Set();
+const manualHint=()=>`Перетягніть числа на відповідні букви (${vary} збільшується на 1). Наприкінці перетягніть «?» на ${formula.out}, щоб обчислити результат. Далі перетягніть числа в таблицю.`;
+const missingInputs=()=>slots.filter(s=>s.key!==formula.out&&!placed.has(s.slotIndex));
+const superscript=s=>String(s).replace(/[-+0-9]/g,c=>({'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'})[c]);
+const format=(n,result=false)=>{
+ if(!Number.isFinite(n))return '—'; if(n===0)return '0';
+ const a=Math.abs(n);
+ if(a<0.001||a>=1e7){const [m,e]=n.toExponential(result?1:5).split('e');return String(Number(m)).replace('.',',')+'·10'+superscript(Number(e));}
+ const digits=result?(a>=0.1?1:a>=0.01?3:4):6;
+ return Number(n.toPrecision(12)).toLocaleString('uk-UA',{maximumFractionDigits:digits,useGrouping:false});
+};
+const resultFormat=n=>format(n,true);
+const measure=document.createElement('canvas').getContext('2d');
+function fittedFont(el,text,base,width){const cs=getComputedStyle(el);let size=base||parseFloat(cs.fontSize)||fontSize;const available=Math.max(1,(width||el.getBoundingClientRect().width)-8);measure.font=`${cs.fontWeight} ${size}px ${cs.fontFamily}`;const w=measure.measureText(text).width;return Math.max(1,Math.min(size,Math.floor(size*available/Math.max(w,1))));}
+function fit(el,text){const base=el.classList.contains('fm6-cover')?fontSize:parseFloat(getComputedStyle(world).getPropertyValue('--fm6-number-font'))||29;el.style.fontSize=fittedFont(el,text,base)+'px';}
+function resultSign(n){const t=resultFormat(n);const parts=t.split('·10');const ex=parts[1]?.replace(/[⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹]/g,c=>'−+0123456789'['⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)]).replace('−','-');const shown=Number(parts[0].replace(',','.'))*(ex===undefined?1:10**Number(ex));return Math.abs(n-shown)<=Math.max(Math.abs(n)*1e-12,Number.MIN_VALUE)?'=':'≈';}
+const numeric=s=>Number(String(s).replace(',','.'));
+const sleep=async(ms,e)=>{await new Promise(resolve=>{const w={resolve};w.t=setTimeout(()=>{waiters=waiters.filter(x=>x!==w);resolve()},ms);waiters.push(w);});while(paused&&epoch===e)await new Promise(resolve=>waiters.push({resume:resolve}));return epoch===e};
+function stopTimers(){if(clock){clearTimeout(clock);clock=null;}waiters.splice(0).forEach(w=>{if(w.t)clearTimeout(w.t);if(w.resolve)w.resolve();if(w.resume)w.resume()});}
+function stopAll(){cancelHand();placed.clear();tablePlaced.clear();entryRow=null;manualCycle=false;epoch++;stopTimers();animations.forEach(a=>{try{a.cancel()}catch(e){}});animations=[];root.querySelectorAll('.fm6-fly,.fm6-hand-ghost').forEach(n=>n.remove());clearTarget();busy=false;paused=false;automatic=false;resumeAuto=false;mode='empty'}
+function valueAt(n){const v={...fixed,[vary]:start+n*step};let result;try{result=formula.calc(v)}catch(_){result=NaN}return {v,result,ok:Number.isFinite(result)&&Math.abs(result)<1e16};}
+function uiStatus(t){$('fm6-status').textContent=t}
+
+let graphPoints=[];
+const graphNS='http://www.w3.org/2000/svg';
+function pgNumber(v){
+ if(v===0)return '0';
+ const a=Math.abs(v);
+ if(a<.001||a>=1e5){const [m,e]=v.toExponential(2).split('e');return String(Number(m)).replace('.',',')+'·10'+superscript(Number(e));}
+ return Number(v.toPrecision(6)).toLocaleString('uk-UA',{maximumFractionDigits:8,useGrouping:false});
+}
+function pgScale(values,fallback=1){
+ let lo=Math.min(0,...values),hi=Math.max(0,...values);
+ if(!Number.isFinite(lo)||!Number.isFinite(hi))return {lo:0,hi:1,ticks:[0,.25,.5,.75,1]};
+ if(hi===lo){hi=lo+Math.abs(fallback||1);}
+ const raw=(hi-lo)/4;
+ const power=10**Math.floor(Math.log10(raw));
+ const unit=[1,2,2.5,5,10].find(n=>n*power>=raw)||10;
+ const tick=unit*power;
+ const a=Math.floor(lo/tick+1e-10),b=Math.ceil(hi/tick-1e-10);
+ const min=a*tick,max=(b>a?b:a+1)*tick;
+ return {lo:min,hi:max,ticks:Array.from({length:Math.min(20,Math.max(2,b-a+1))},(_,i)=>Number(((a+i)*tick).toPrecision(12)))};
+}
+function drawPointGraph(animate=false){
+ const svg=$('pg-svg');if(!svg)return;
+ const input=formula.inputs.find(i=>i.k===vary),xLabel=vary+(input.u?', '+input.u:''),yLabel=formula.out+(formula.unit?', '+formula.unit:'');
+ $('pg-title').textContent=formula.out+' від '+vary+' · графік';
+ const constants=formula.inputs.filter(i=>i.k!==vary).map(i=>i.k+' = '+pgNumber(fixed[i.k])+(i.u?' '+i.u:''));
+ $('pg-fixed').textContent=constants.length?'Сталі: '+constants.join(' · '):'Змінюємо '+vary+' на 1';
+ svg.setAttribute('aria-label','Окремі точки залежності '+yLabel+' від '+xLabel);
+ const pts=graphPoints;
+ // Масштабуємо лише осі; жодних прогнозних точок або ліній між ними.
+ const sx=pgScale([start,start+4*step,...pts.map(p=>p.x)]),sy=pgScale(pts.length?pts.map(p=>p.y):[0,1]);
+ const left=80,right=345,top=28,bottom=255;
+ const X=x=>left+(x-sx.lo)/(sx.hi-sx.lo)*(right-left),Y=y=>bottom-(y-sy.lo)/(sy.hi-sy.lo)*(bottom-top);
+ svg.replaceChildren();
+ function el(tag,attrs={},str,parent=svg){const n=document.createElementNS(graphNS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(str!==undefined)n.textContent=str;parent.append(n);return n;}
+ for(const x of sx.ticks){el('line',{x1:X(x),x2:X(x),y1:top,y2:bottom,stroke:'#e7e7e7'});el('text',{x:X(x),y:bottom+17,'text-anchor':'middle','font-size':10,fill:'#555'},pgNumber(x));}
+ for(const y of sy.ticks){el('line',{x1:left,x2:right,y1:Y(y),y2:Y(y),stroke:'#e7e7e7'});el('text',{x:left-7,y:Y(y)+3.5,'text-anchor':'end','font-size':10,fill:'#555'},pgNumber(y));}
+ el('path',{d:`M${left} ${top}V${bottom}H${right}`,stroke:'#222','stroke-width':1.4,fill:'none'});
+ if(sx.lo<0&&sx.hi>0)el('line',{x1:X(0),x2:X(0),y1:top,y2:bottom,stroke:'#aaa'});
+ if(sy.lo<0&&sy.hi>0)el('line',{x1:left,x2:right,y1:Y(0),y2:Y(0),stroke:'#aaa'});
+ el('text',{x:left,y:15,'font-size':12,'font-weight':700,fill:'#111'},yLabel);
+ el('text',{x:right,y:bottom+37,'text-anchor':'end','font-size':12,'font-weight':700,fill:'#111'},xLabel);
+ if(!pts.length)el('text',{x:(left+right)/2,y:(top+bottom)/2,'text-anchor':'middle','font-size':12,fill:'#777'},'Точки ще не додані');
+ pts.forEach((p,i)=>{const latest=i===pts.length-1;const c=el('circle',{cx:X(p.x),cy:Y(p.y),r:latest?5.8:4.3,class:'pg-dot'+(latest&&animate?' pg-new':''),tabindex:0,'aria-label':`${vary} = ${pgNumber(p.x)}; ${formula.out} = ${pgNumber(p.y)}`});el('title',{},`${vary} = ${pgNumber(p.x)}${input.u?' '+input.u:''}; ${formula.out} = ${pgNumber(p.y)}${formula.unit?' '+formula.unit:''}`,c);});
+ const last=pts.at(-1);
+ $('pg-latest').textContent=last?`Остання точка: (${pgNumber(last.x)}; ${pgNumber(last.y)})`:'Завершіть перший рядок таблиці.';
+ $('pg-count').textContent='Точок: '+pts.length;
+}
+// V1.9: фізична схема та порівняння двох послідовних станів.
+let processData=null;
+function renderProcess(d, calculated=false){
+ const svg=$('ph-svg');if(!svg)return;const n=+formula.id.slice(1),v={...d.v,[formula.out]:d.result};
+ const prev=index>0?valueAt(index-1):null;
+ const valid=d.ok && !(n===54&&!(v['n₁']>v['n₂']&&v['n₂']>=1)) && !(n===57&&!(v.a>v.F&&v.F>0)) && !(n===60&&Math.abs(d.result)>1) && !(n===52&&!(v.v>0&&v.v<=300)) && !(n===71&&!(v.T>0&&v.t>=0&&v['N₀']>=0)) && !(n===67&&!(v.n>=1&&Number.isInteger(v.n))) && !(n===68&&(!Number.isInteger(v.Z)||!Number.isInteger(v.N)||v.Z<0||v.N<0)) && !(n===75&&![1,2,5,10,20].includes(v['wᵣ']));processData={d,calculated};svg.replaceChildren();
+ const NS='http://www.w3.org/2000/svg', blue='#2563a6', orange='#c06a27', ink='#26374b', gray='#a9b5c4';
+ const E=(tag,a={},str)=>{const el=document.createElementNS(NS,tag);Object.entries(a).forEach(([k,v])=>el.setAttribute(k,v));if(str!==undefined)el.textContent=str;svg.append(el);return el};
+ const T=(x,y,s,c=ink,size=12,anchor='middle')=>E('text',{x,y,fill:c,'font-size':size,'text-anchor':anchor,'font-weight':600},s);
+ const L=(x1,y1,x2,y2,c=ink,w=2,dash='')=>E('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,'stroke-dasharray':dash,'stroke-linecap':'round'});
+ const R=(x,y,w,h,fill='#eef3f8',stroke=ink,rx=5)=>E('rect',{x,y,width:w,height:h,rx,fill,stroke,'stroke-width':1.5});
+ const C=(x,y,r,fill=blue,stroke='none')=>E('circle',{cx:x,cy:y,r,fill,stroke,'stroke-width':1.5});
+ const P=(p,c=ink,w=2,fill='none')=>E('path',{d:p,stroke:c,'stroke-width':w,fill,'stroke-linejoin':'round','stroke-linecap':'round'});
+ const A=(x1,y1,x2,y2,c=blue,w=2)=>{L(x1,y1,x2,y2,c,w);const a=Math.atan2(y2-y1,x2-x1);P(`M${x2-8*Math.cos(a-.5)} ${y2-8*Math.sin(a-.5)} L${x2} ${y2} L${x2-8*Math.cos(a+.5)} ${y2-8*Math.sin(a+.5)}`,c,w)};
+ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));const num=(k,def=0)=>Number.isFinite(v[k])?v[k]:def;
+ const fmt=k=>pgNumber(num(k));const base=valueAt(0);const rel=(k)=>{const b=k===formula.out?base.result:base.v[k];return Math.abs(num(k))/Math.max(Math.abs(b)||0,1e-20)};
+ const scaled=(k,min,max)=>min+(max-min)*clamp(rel(k)/(1+rel(k)),0,1);
+ const label=(k)=>k+' = '+fmt(k);
+ const wave=(x,y,w,amp,cycles,color=blue)=>{let p='';for(let i=0;i<=160;i++){const a=x+w*i/160,b=y-amp*Math.sin(2*Math.PI*cycles*i/160);p+=(i?'L':'M')+a.toFixed(2)+' '+b.toFixed(2)+' '}P(p,color,2.4)};
+ const resistor=(x,y,w=66)=>{R(x,y-9,w,18,'#fff',ink,1);};
+ const coil=(x,y,w=100,turns=5)=>{let p=`M${x} ${y}`;for(let j=0;j<turns;j++)p+=` q${w/turns/2} -30 ${w/turns} 0`;P(p,blue,2.4)};
+ const dots=(x,y,w,h,count,total=30,color=blue)=>{for(let i=0;i<total;i++){const cols=10,xx=x+(i%cols)*w/(cols-1),yy=y+Math.floor(i/cols)*h/Math.max(1,Math.ceil(total/cols)-1);C(xx,yy,4,i<count?color:'#e1e6ed')}};
+ const bar=(x,y,w,h,f,c=blue)=>{R(x,y,w,h,'#f0f3f7','#cbd5df',3);if(f>0)R(x,y,w*clamp(f,0,1),h,c,c,3)};
+ const rad=a=>a*Math.PI/180;
+ let title='',note='';
+ if(!valid){title='Некоректні числові дані';T(180,85,'Змініть значення величин',orange,17);note='Перевірте область застосування формули. '+formula.note;}
+ else if([1,2,3,12,13,14,15,16,17,18,19,20,46].includes(n)){
+ title=n===16||n===20?'Нагрівання провідника':n===19?'Енергія джерела':'Електричне коло';
+ P('M55 42 H145 M215 42 H305 V132 H195 M165 132 H55 V42');resistor(145,42,70);if(n===46){C(180,132,15,'white',ink);wave(170,132,20,4,1,ink);}else{L(165,117,165,147);L(195,123,195,141);T(165,158,'+');T(195,158,'−');}
+ const current=num('I',num('U')/Math.max(Math.abs(num('R',num('Z',1))),1e-12));
+ const count=[20,46].includes(n)?0:Math.round(clamp(Math.abs(current)/(1+Math.abs(current))*10,0,10));
+ for(let j=0;j<count;j++){const x=62+j*7.8;C(x,42,3,blue);}
+ if(current!==0&&n!==46&&n!==20)A(75,28,128,28,blue,2);
+ T(180,21,('R' in v?label('R'):n===46?label('Z'):'Навантаження'),ink,12);
+ if(n===20){T(180,82,'Δt = '+fmt('Δt')+' °C',orange,15);T(180,105,'R = '+fmt('R')+' Ом',blue,15);note='Зміна температури металевого провідника змінює його опір; струм тут не задано.';}else if(n===16||[12,13,14,15].includes(n)){const height=scaled(formula.out,9,33);for(let j=0;j<4;j++){const x=151+j*19;P(`M${x} 34 Q${x-7} ${25-height/2} ${x} ${32-height}`,orange,2)} T(180,86,label(formula.out),orange,15);note='Виділення енергії показано умовно; довжина теплових хвиль реагує на результат, не є температурою.';}
+ else if(n===19){bar(82,86,196,13, num('η')/100,blue);T(180,115,'Корисна частка η = '+fmt('η')+' %',blue,13);note='Синя частина — частка потужності на зовнішньому опорі.';}
+ else{T(180,85,Number.isFinite(current)?'I = '+pgNumber(current)+' А':'Струм у колі',blue,15);note=n===46?'Показано діючу силу змінного струму, а не миттєвий напрям.':'Сині мітки умовно показують струм. Це не швидкість електронів у реальному масштабі.';}}
+ else if([4,5,6,7,23].includes(n)){
+ title=n===7?'Переріз провідника':'Провідник і заряд';
+ if(n===7){const r=scaled('d',15,85);C(180,77,r,'#d9e9f8',blue);L(180-r,77,180+r,77,ink);T(180,70,label('d'));T(180,162,'S = '+fmt('S')+' мм²',blue,15);note='Площа круглого перерізу залежить від квадрата діаметра.';}
+ else{const w=n===6?scaled('l',110,290):270,h=n===6||n===23?scaled('S',20,84):56;R(180-w/2,85-h/2,w,h,'#eef4fa',gray);const k=n===4?'I':n===5?'q':n===23?'j':'R';const c=Math.round(scaled(k,3,23));for(let j=0;j<c;j++)C(180-w/2+9+(j%10)*(w-18)/9,85-h/2+9+Math.floor(j/10)*(h-18)/2,3,blue);A(65,30,290,30,blue);T(180,20,'Напрям умовного струму',blue);T(180,150,label(formula.out),ink,15);note='Геометрію та кількість міток показано умовно; вони ілюструють зміну відповідної величини.';}}
+ else if(n>=8&&n<=11){title=n===9||n===11?'Паралельне з’єднання':'Послідовне з’єднання';if(n===9||n===11){P('M35 83 H75 V40 H135 M225 40 H285 V126 H225 M135 126 H75 V83 M285 83 H325');resistor(135,40,90);resistor(135,126,90);T(180,26,n===9?label('R₁'):label('I₁'));T(180,153,n===9?label('R₂'):label('I₂'));}else{L(25,82,335,82);resistor(68,82,90);resistor(202,82,90);T(113,60,n===8?label('R₁'):label('U₁'));T(247,60,n===8?label('R₂'):label('U₂'));}T(180,104,label(formula.out),blue,15);note='Схема показує, як окремі ділянки утворюють спільне коло.';}
+ else if(n===21||n===22){title='Електроліз';R(64,45,232,111,'#e3f3fa','#7696ab');R(103,22,18,105,'#aab4c2',ink);R(239,22,18,105,'#aab4c2',ink);const dep=scaled(formula.out,3,24);R(239-dep,62,dep,65,'#c68a59','#ad774c',1);T(112,16,'+');T(248,16,'−');for(let i=0;i<7;i++){C(145+i*12,76+(i%3)*17,4,'#ce986c');}A(146,110,226,110);T(180,147,n===21?'Маса осаду':'Маса на одиницю заряду',ink,11);note='Шар осаду ілюструє масу або електрохімічний еквівалент за однакового заряду.';}
+ else if(n===24||n===25||n===26||n===32){title=n===26?'Рух заряду в магнітному полі':n===32?'Магнітне поле провідника':'Сила в магнітному полі';if(n===26||n===32){const radius=scaled(n===26?'r':'B',15,64);for(let j=1;j<=3;j++)C(180,80,radius*j/3,'none',blue);C(180,80,9,ink);if(n===26){C(180+radius,80,7,orange);A(180+radius,80,180+radius,42,orange);T(180,155,'Радіус '+label('r'));}else{T(180,155,label('B'),blue);}}else{for(let y=36;y<=130;y+=30)A(45,y,305,y,'#b0c9df',1.5);const a=rad(num('α',90)),x=180+48*Math.cos(a),y=80-48*Math.sin(a);L(360-x,160-y,x,y,ink,5);if(n===25)C(180,80,8,orange);const len=scaled('F',8,57);if(Math.abs(num('F'))>1e-15)A(180,80,180,80-len,orange,3);T(180,155,label('F'),orange,14);}note='Схема умовна: стрілка сили передає її модуль; просторовий напрям залежить від векторів та знака заряду.';}
+ else if(n===27){title='Магнітний потік крізь площу';for(let j=0;j<6;j++)A(40+j*55,20,40+j*55,142,'#91b6d9',1.5);const a=rad(num('α')),h=8+58*Math.abs(Math.cos(a));E('ellipse',{cx:180,cy:80,rx:scaled('S',50,112),ry:h/2,fill:'#fff8e9',stroke:orange,'stroke-width':2});A(180,80,180+55*Math.sin(a),80-55*Math.cos(a),orange);T(180,158,label('Φ'),ink,15);note='Поворот рамки змінює проєкцію площі, перпендикулярну до поля.';}
+ else if([28,29,30,31,43,47,48].includes(n)){title=n===48?'Трансформатор':n===47?'Генератор':n===28?'Електромагнітна індукція':'Котушка та магнітне поле';if(n===48){R(128,25,105,115,'none',gray,4);coil(44,85,90,Math.round(scaled('N₁',3,8)));coil(226,85,90,Math.round(scaled('N₂',3,8)));T(89,111,label('U₁'));T(271,111,label('U₂'));T(89,45,label('N₁'));T(271,45,label('N₂'));}else{coil(120,90,190,n===28||n===31||n===47?Math.round(scaled('N',3,10)):6);if(n===28||n===47){R(28,60,75,35,'#e4edf8',ink);R(28,60,37.5,35,'#d27a6b','none');T(46,82,'N','#fff');T(82,82,'S');A(38,44,110,44,orange);}else{for(let j=0;j<3;j++)P(`M130 90 C${110-j*12} ${20-j*4} ${320+j*12} ${20-j*4} 310 90`,gray,1.5);}T(180,150,label(formula.out),blue,15);}note='Витки та поле показані схематично. Числовий результат визначається формулою, а не масштабом рисунка.';}
+ else if([33,34,35,36,39,40].includes(n)){title=n>=39?'Коливальний LC-контур':'Гармонічні коливання';const f=n===33?1/num('T',1):n===36?num('f'):n===39?1000/num('T',1):num('f',1);const f0=n===33?1/base.result:n===39?1000/base.result:n===34||n===40?base.result:n===35?base.v.f:n===36?base.v.f:1;const cycles=clamp(Math.abs(f)/(Math.abs(f0)||1)*2,.25,8);L(27,84,333,84,gray,1);wave(28,84,304,42,cycles);if(n>=39){coil(28,145,70,4);L(109,136,109,154);L(117,136,117,154);T(170,149,'LC-контур',ink,12);}else{T(180,154,'Періодична зміна величини',ink,12);}T(180,20,'f = '+pgNumber(f)+' Гц',blue,14);note='Показано коливання за однаковий умовний інтервал часу; для читабельності число хвиль обмежене.';}
+ else if([37,38,44].includes(n)){title='Конденсатор';R(96,28,12,111,'#c1cbd6',ink);R(252,28,12,111,'#c1cbd6',ink);const q=n===37?num('q'):n===38?num('C')*num('U')/1000:1/Math.max(num('X꜀'),1e-12);const count=Math.round(clamp(2+Math.log1p(Math.abs(q))*3,2,8));for(let j=0;j<count;j++){const y=38+j*91/Math.max(1,count-1);T(119,y,'+',orange,15);T(240,y,'−',blue,15);A(135,y-4,225,y-4,gray,1);}T(180,158,label(formula.out),blue,14);note=n===44?'Ємнісний опір описує реакцію конденсатора на змінний струм. Мітки умовні.':'Заряди на обкладках мають протилежні знаки; їх кількість показана умовно.';}
+ else if([41,42].includes(n)){title='Амплітуда та діюче значення';const k=n===41?'Uₘ':'Iₘ',amp=scaled(k,22,56);L(28,86,333,86,gray,1);wave(30,86,300,amp,2);L(30,86-amp/Math.sqrt(2),333,86-amp/Math.sqrt(2),orange,1.8,'5 3');T(180,15,label(k));T(180,159,'Діюче: '+label(formula.out),orange,13);note='Пунктир показує діюче значення синусоїди, амплітуда більша у √2 раза.';}
+ else if(n===45){title='Векторна діаграма RLC';const rr=num('R'),xx=num('Xₗ')-num('X꜀'),s=100/Math.max(Math.abs(rr),Math.abs(xx),Math.abs(num('Z')),1);const x=70+rr*s,y=85-xx*s;A(70,85,x,85,blue);A(x,85,x,y,orange);A(70,85,x,y,ink,2.8);T(180,158,'Z = '+fmt('Z')+' Ом',ink,14);note='Горизонтальна складова — R, вертикальна — Xₗ − X꜀; діагональ — Z.';}
+ else if([49,50,59,63,64].includes(n)){title=n>=63?'Світлова хвиля та фотон':'Поширення хвилі';const k=n===49||n===59?'λ':n===50?'λ':n===64?'λ':'f';const cycles=clamp(2*(k==='λ'?1/Math.max(rel(k),1e-10):rel(k)),.3,10);L(25,78,335,78,gray,1);wave(25,78,310,35,cycles,n>=63?orange:blue);A(45,132,315,132,blue);T(180,151,n>=63?'Енергія фотона: '+fmt('E')+' еВ':label('λ')+' м · '+label('f'),ink,12);note='За однакової швидкості поширення більша частота означає меншу довжину хвилі. Масштаб умовний.';}
+ else if([51,52,53,54].includes(n)){title=n===51?'Відбивання світла':n===54?'Граничний кут':'Заломлення світла';R(12,80,336,77,'#e4effa','#e4effa',0);L(12,80,348,80,ink);L(180,12,180,157,gray,1.3,'4 3');let a=n===52?35:n===54?num('αгр'):num('α'),b=n===52?Math.asin(Math.sin(rad(a))/Math.max(num('n'),1e-10))*180/Math.PI:n===53?num('β'):n===54?90:a;a=clamp(a,0,90);b=clamp(b,0,90);A(180-70*Math.sin(rad(a)),80-70*Math.cos(rad(a)),180,80,orange,2.5);if(n===51)A(180,80,180+70*Math.sin(rad(b)),80-70*Math.cos(rad(b)),orange,2.5);else A(180,80,180+70*Math.sin(rad(b)),80+70*Math.cos(rad(b)),blue,2.5);T(45,20,'α = '+pgNumber(a)+'°');T(298,151,n===54?'β = 90°':'β = '+pgNumber(b)+'°');note='Кути відраховуються від нормалі (пунктирна лінія), а не від поверхні.';}
+ else if(n>=55&&n<=58){title='Лінза та зображення';L(20,85,340,85,gray,1,'5 3');P('M180 15 Q155 85 180 155 Q205 85 180 15 Z',blue,1.8,'#dceeff');if(n===55||n===56){const focal=scaled('F',22,128);if(num('F')>0){for(const y of [48,70,105,125]){L(25,y,180,y,orange,1.8);L(180,y,180+focal,85,orange,1.8)}C(180+focal,85,4,blue);T(180+focal,103,'F');}else{for(const y of [48,70,105,125]){L(25,y,180,y,orange,1.8);L(180,y,320,y+(y-85)*.7,orange,1.8)}T(180,166,'Розсіювальна лінза');}}else{const a=Math.abs(num('a')),b=Math.abs(num('b')),s=115/Math.max(a,b,1e-12),ox=180-a*s,ix=180+b*s,ih=clamp(38*b/Math.max(a,1e-12),2,66);A(ox,85,ox,47,ink,3);A(ix,85,ix,85+ih,blue,3);if(n===57){L(ox,47,ix,85+ih,orange,1.8);L(ox,47,180,47,orange,1.8);L(180,47,ix,85+ih,orange,1.8);}T(ox,103,'a');T(ix,72,'b');}note=n===58?'Порівняння розмірів предмета та зображення; схема для дійсного перевернутого зображення.':'Положення фокуса або зображення змінюється відповідно до розрахунку. Масштаб умовний.';}
+ else if(n>=60&&n<=62){title=n===62?'Інтерференція світла':'Дифракційна ґратка';R(145,20,8,133,'#c4d0dd',ink,0);for(let j=0;j<7;j++)R(145,30+j*17,8,3,'white','white',0);L(305,18,305,152,ink,3);A(20,85,145,85,orange);if(n===62){const space=scaled('Δx',8,25);for(let j=-3;j<=3;j++)L(296,85+j*space,314,85+j*space,blue,3);T(220,165,label('Δx')+' мм');}else{const theta=n===60?Math.asin(clamp(num('sin θ'),-1,1)):rad(num('θ')),yy=clamp(85-150*Math.tan(theta),20,150);L(153,85,305,yy,orange,2);C(305,yy,4,blue);L(153,85,305,85,gray,1,'3 3');T(230,165,'Кут θ = '+pgNumber(theta*180/Math.PI)+'°');}note='Зміна довжини хвилі або геометрії змінює положення максимумів; екран показано умовно.';}
+ else if(n===65||n===66){title='Зовнішній фотоефект';R(28,96,304,42,'#c5cdd6',ink,2);for(let j=0;j<4;j++)A(65+j*62,18,85+j*62,88,orange,2);if(num('Eₖ')>0){const len=scaled('Eₖ',12,65);for(let j=0;j<3;j++){const x=90+j*85;C(x,91-len,6,blue);A(x,95,x,91-len,blue,1.6);}}T(180,155,num('Eₖ')>0?'Фотоелектрони':'Виліт електронів не показано',ink,12);note=n===65?'Якщо енергія фотона менша за роботу виходу, електрони не вилітають.':'Затримувальна напруга відповідає максимальній кінетичній енергії фотоелектронів.';}
+ else if(n===67){title='Енергетичні рівні атома водню';const m=clamp(Math.round(num('n')),1,8);for(let j=1;j<=8;j++){const y=20+130/(j*j);L(80,y,280,y,j===m?orange:gray,j===m?3:1);if(j<=4)T(65,y+4,'n='+j,ink,10,'end');}C(175,20+130/(m*m),6,blue);T(180,171,'Eₙ = '+fmt('Eₙ')+' еВ',blue,14);note='Енергія зв’язаного електрона наближається до нуля при зростанні n.';}
+ else if(n>=68&&n<=70){title='Атомне ядро та енергія зв’язку';const protons=n===68?Math.max(0,num('Z')):6,neutrons=n===68?Math.max(0,num('N')):6,total=protons+neutrons,ct=Math.min(36,Math.round(total));for(let i=0;i<ct;i++){const a=i*2.39996,r=9*Math.sqrt(i);C(180+r*Math.cos(a),80+r*Math.sin(a),7,i<Math.round(ct*protons/Math.max(total,1))?orange:blue,'white');}T(180,151,label(formula.out),ink,15);note=n===68?'Помаранчеві — протони, сині — нейтрони; для великих чисел показано умовну вибірку.':'Енергія зв’язку характеризує енергію, необхідну для розділення ядра на нуклони.';}
+ else if(n>=71&&n<=73){title='Радіоактивний розпад';if(n===71){const f=clamp(num('N')/Math.max(num('N₀'),1e-30),0,1);dots(37,35,286,74,Math.round(60*f),60);T(180,142,'Залишилось '+pgNumber(f*100)+' %',blue,15);note='Сині мітки — очікувана частка ядер, що не розпалися; це не траєкторія окремих випадкових розпадів.';}else{const c=Math.round(scaled(formula.out,2,28));dots(37,35,286,74,c,30,orange);T(180,142,label(formula.out),orange,15);note='Кількість помаранчевих міток умовно ілюструє інтенсивність розпаду, а не буквальне число подій.';}}
+ else {title='Поглинання енергії випромінювання';R(140,22,165,125,'#e6edf5',gray);for(let j=0;j<5;j++)A(25,35+j*24,152,35+j*24,orange,2);bar(164,68,115,18,rel(formula.out)/(1+rel(formula.out)),blue);T(220,160,label(formula.out),ink,14);note='Схема умовно ілюструє поглинання енергії речовиною. Це не розрахунок проникнення чи біологічного ризику.';}
+ $('ph-title').textContent=title;
+ $('ph-values').replaceChildren(...formula.inputs.map(i=>{const el=document.createElement('span');el.className=i.k===vary?'ph-var active':'ph-var';el.textContent=i.k+' = '+pgNumber(d.v[i.k])+(i.u?' '+i.u:'');return el}));
+ $('ph-result').textContent=calculated&&valid?formula.out+' '+resultSign(d.result)+' '+resultFormat(d.result)+(formula.unit?' '+formula.unit:''):formula.out+' = ?';
+ $('ph-note').textContent=note;
+ // Порівнюємо модулі на спільній шкалі; знак і точне число збережені у підписах.
+ const box=$('ph-compare');box.replaceChildren();if(calculated&&valid&&prev&&prev.ok){const scale=Math.max(Math.abs(prev.result),Math.abs(d.result),Number.MIN_VALUE);for(const [name,val] of [['Попереднє',prev.result],['Поточне',d.result]]){const row=document.createElement('div');row.className='ph-compare-row';const lbl=document.createElement('span');lbl.textContent=name;const track=document.createElement('div');track.className='ph-bar';const fill=document.createElement('i');fill.style.width=(100*Math.abs(val)/scale)+'%';if(name==='Поточне')fill.className='new';track.append(fill);const value=document.createElement('b');value.textContent=resultFormat(val);row.append(lbl,track,value);box.append(row)}const small=document.createElement('small');small.textContent='Довжини смуг — модулі значень на спільній шкалі.';box.append(small);}
+ if(calculated&&valid){svg.animate([{opacity:.65},{opacity:1}],{duration:350});}
+}
+
+function resetProcess(){processData=null;const svg=$('ph-svg');svg.replaceChildren();const t=document.createElementNS(graphNS,'text');t.setAttribute('x','180');t.setAttribute('y','85');t.setAttribute('text-anchor','middle');t.setAttribute('font-size','14');t.setAttribute('fill','#64748b');t.textContent='Виконайте підстановку чисел';svg.append(t);$('ph-title').textContent=formula.title;$('ph-values').replaceChildren();$('ph-result').textContent=formula.out+' = ?';$('ph-compare').replaceChildren();$('ph-note').textContent=formula.note;}
+function clearPointGraph(){graphPoints=[];drawPointGraph();resetProcess();}
+function recordPoint(){const d=valueAt(index);if(d.ok&&Number.isFinite(d.v[vary])){graphPoints.push({x:d.v[vary],y:d.result});drawPointGraph(true);}}
+
+function valText(n,u,isResult=false){return (isResult?resultFormat(n):format(n))+(u?' '+u:'');}
+let trendTimer=null;
+function trendInfo(){
+ const out=formula.out;
+ const current=valueAt(index>0?index-1:0);
+ const future=valueAt(index>0?index:1);
+ if(!(current.ok&&future.ok))return null;
+ const dy=future.result-current.result;
+ const tol=1e-10*Math.max(Math.abs(current.result),Math.abs(future.result),Number.MIN_VALUE);
+ if(Math.abs(dy)<=tol)return {cls:'flat',text:'Не змінюється ↔',out};
+ return dy>0?{cls:'up',text:'Зростає ↑',out}:{cls:'down',text:'Спадає ↓',out};
+}
+function hideTrend(immediate=false){
+ const wrap=$('fm6-trend-wrap');
+ if(!wrap)return;
+ if(trendTimer){clearTimeout(trendTimer);trendTimer=null;}
+ if(immediate){wrap.classList.remove('show','hide'); return;}
+ wrap.classList.remove('show');
+ wrap.classList.add('hide');
+ setTimeout(()=>{wrap.classList.remove('hide');},460);
+}
+function showTrend(){
+ renderProcess(valueAt(index),true);
+ const wrap=$('fm6-trend-wrap'),symbol=$('fm6-out-symbol'),badge=$('fm6-trend-badge');
+ if(!(wrap&&symbol&&badge))return;
+ const info=trendInfo();
+ if(!info)return;
+ symbol.textContent=info.out;
+ badge.className='fm6-trend-badge '+info.cls;
+ badge.textContent=info.text;
+ if(trendTimer){clearTimeout(trendTimer);trendTimer=null;}
+ wrap.classList.remove('hide');
+ void wrap.offsetWidth;
+ wrap.classList.add('show');
+ trendTimer=setTimeout(()=>hideTrend(false),1200);
+}
+function updateSimplePanel(){
+ const symbol=$('fm6-out-symbol'),badge=$('fm6-trend-badge');
+ if(symbol)symbol.textContent=formula.out;
+ if(badge){badge.className='fm6-trend-badge flat';badge.textContent='Не змінюється ↔';}
+ hideTrend(true);
+}
+function updateButtons(){buttons.step.disabled=busy||paused||automatic||!!drag||placed.size>0;buttons.auto.disabled=busy||automatic||paused||!!drag||placed.size>0;buttons.pause.disabled=!busy&&!automatic&&!paused;buttons.pause.textContent=paused?'▶ Продовжити':'Ⅱ Зупинити';buttons.step.textContent='↓ Підставити числа';$('fm6-counter').textContent=index+' '+(index===1?'рядок':index>=2&&index<=4?'рядки':'рядків');refreshDragSources()}
+const softVars=()=>[formula.out,...formula.inputs.map(x=>x.k)];
+function tokenize(text){const keys=softVars().slice().sort((a,b)=>b.length-a.length), tokens=[];let buffer='';function flush(){if(buffer){tokens.push({kind:'text',text:buffer});buffer=''}};for(let i=0;i<text.length;){let key=null;for(const k of keys){if(!text.startsWith(k,i))continue;const prev=text[i-1]||'',next=text[i+k.length]||'';if(/[\p{L}\p{N}_]/u.test(prev)&&/[\p{L}\p{N}_]/u.test(k[0]))continue;if(!/[²³⁴⁵⁶⁷⁸⁹⁰¹]/u.test(next)&&/[\p{L}\p{N}_]/u.test(next)&&/[\p{L}\p{N}_]/u.test(k[k.length-1]))continue;key=k;break;}if(key){flush();tokens.push({kind:'var',key,text:key});i+=key.length}else{buffer+=text[i++];}}flush();return tokens;}
+function buildEquation(){tokenSpans=tokenize(formula.notation.replace('2πf','2π · f').replace('2πr','2π · r').replace('(LC)','(L · C)').replace('aF','a · F'));rhsKeys=formula.inputs.map(a=>a.k);slots=[];
+ eq.replaceChildren();for(const tok of tokenSpans){if(tok.kind==='text'){const s=document.createElement('span');s.className='fm6-text';s.textContent=tok.text;eq.append(s);}else{const s=document.createElement('span');s.className='fm6-variable';s.dataset.key=tok.key;const name=document.createElement('span');name.textContent=tok.text;const cover=document.createElement('span');cover.className='fm6-cover';cover.textContent='';s.append(name,cover);eq.append(s);slots.push({key:tok.key,cover,element:s,slotIndex:slots.length});}}
+ // Повторні символи теж мають власні ряди і власні підстановки.
+ for(const key of softVars().filter(k=>!slots.some(t=>t.key===k))){const s=document.createElement('span');s.className='fm6-variable';s.dataset.key=key;const label=document.createElement('span');label.textContent=key;const cover=document.createElement('span');cover.className='fm6-cover';s.append(label,cover);eq.append(s);slots.push({key,cover,element:s,slotIndex:slots.length})}
+ allKeys=slots.map(t=>t.key);coverMap={};slots.forEach(t=>{(coverMap[t.key]??=[]).push(t.cover)});
+ // Враховуємо складність довгих формул, не розсуваючи букви під час анімації.
+ const compact=formula.notation.length;
+ fontSize=compact>39?27:compact>28?35:compact>20?44:compact>13?55:Math.min(71,Math.round(window.innerWidth*.068));
+ slotWidth=compact>35?70:compact>23?82:compact>13?88:106;
+ eq.style.setProperty('--fm6-font',fontSize+'px');eq.style.setProperty('--fm6-slot',slotWidth+'px');
+ const estimated=eq.getBoundingClientRect().width;
+ world.style.width=Math.max(stage.clientWidth,Math.ceil(estimated+100))+'px';
+ table.style.setProperty('--fm6-slot',slotWidth+'px');
+ const numberFont=Math.max(20,Math.min(30,Math.round(fontSize*.48)));
+ world.style.setProperty('--fm6-number-font',numberFont+'px');
+ layoutTracks();syncTablePositions();}
+function point(el){const r=el.getBoundingClientRect(),wr=world.getBoundingClientRect();return {x:r.left-wr.left+r.width/2,y:r.top-wr.top+r.height/2,w:r.width,h:r.height};}
+function layoutTracks(){if(!root.classList.contains('fm6-open'))return;requestAnimationFrame(()=>{const wr=world.getBoundingClientRect();slots.forEach((slot,i)=>{const track=$('fm6-track-'+i);if(slot.element&&track){const r=slot.element.getBoundingClientRect();track.style.left=(r.left-wr.left+r.width/2)+'px';track.style.width=r.width+'px';track.querySelectorAll('.fm6-tick').forEach(t=>fit(t,t.textContent));}});});}
+function renderTracks(shift){tracks.replaceChildren();sourceNodes={};const h=world.clientHeight;for(let x=0;x<allKeys.length;x++){
+ const key=allKeys[x],tr=document.createElement('div');tr.id='fm6-track-'+x;tr.className='fm6-track'+(key===vary?' is-vary':'');let name=document.createElement('span');name.className='fm6-track-title';name.textContent=key;tr.append(name);const list=document.createElement('div');list.className='fm6-track-list';
+ for(let k=3;k>=0;k--){const tick=document.createElement('span');tick.className='fm6-tick'+(k===0?' current':'');if(key===formula.out)tick.textContent='?';else{const val=valueAt(index+k).v[key];tick.textContent=format(val)};list.append(tick);if(k===0)sourceNodes[x]=tick;if(shift&&k<3){const a=tick.animate([{transform:'translateY(-34px)'},{transform:'translateY(0)'}],{duration:320,easing:'ease-out'});a.finished.catch(()=>{});}}
+ tr.append(list);tracks.append(tr);
+ }layoutTracks();refreshDragSources();}
+/* Pointer Events: єдиний механізм для миші, пальця та стилуса. */
+function refreshDragSources(){
+ for(const slot of slots){const n=sourceNodes[slot.slotIndex];if(!n)continue;
+ const input=slot.key!==formula.out, ready=(input||missingInputs().length===0)&&!placed.has(slot.slotIndex)&&!busy&&!paused&&!automatic&&mode!=='table';
+ n.classList.toggle('drag-ready',ready);n.classList.toggle('drag-wait',input&&placed.has(slot.slotIndex));
+ n.tabIndex=ready?0:-1;n.setAttribute('role','button');n.setAttribute('aria-label',input?`${slot.key}: ${n.textContent}. Перенести на букву ${slot.key}`:`Знак питання: перенесіть на ${slot.key} після підстановки чисел`);n.dataset.handSlot=String(slot.slotIndex);n.setAttribute('aria-disabled',String(!ready));
+ }
+ for(const slot of slots){const c=slot.cover;const ready=mode==='table'&&!busy&&!paused&&!drag&&!tablePlaced.has(slot.slotIndex);c.classList.toggle('table-ready',ready);c.tabIndex=ready?0:-1;if(ready){c.setAttribute('role','button');c.setAttribute('aria-label',`${slot.key}: ${c.textContent}. Перенести в таблицю`);}else{c.removeAttribute('role');c.removeAttribute('aria-label');}}
+}
+function clearTarget(){root.querySelectorAll('.drag-target,.drag-over').forEach(n=>n.classList.remove('drag-target','drag-over'));}
+function cancelHand(){if(!drag)return;const d=drag;drag=null;d.ghost.remove();d.source.style.opacity='';clearTarget();try{if(root.hasPointerCapture(d.pid))root.releasePointerCapture(d.pid)}catch(_){} }
+function positionHand(d,x,y){
+ const target=d.target||d.slot.cover;const r=target.getBoundingClientRect();const hit=x>=r.left-5&&x<=r.right+5&&y>=r.top-5&&y<=r.bottom+5;
+ (d.target?d.target.parentElement:d.slot.element).classList.toggle('drag-over',hit);d.ghost.classList.toggle('over',hit);
+ const dist=Math.hypot(x-(r.left+r.width/2),y-(r.top+r.height/2));const t=Math.max(0,Math.min(1,1-dist/Math.max(50,Math.abs(d.startY-r.top))));
+ const w=d.w+(r.width-d.w)*t,h=d.h+(r.height-d.h)*t;
+ d.ghost.style.left=(x-w/2)+'px';d.ghost.style.top=(y-h/2)+'px';d.ghost.style.width=w+'px';d.ghost.style.height=h+'px';d.ghost.style.fontSize=(d.f+(d.targetFont-d.f)*t)+'px';
+ return hit;
+}
+function pickHand(ev){
+ const source=ev.target.closest('.fm6-tick.drag-ready');if(!source||busy||paused||automatic||drag||ev.button>0)return;
+ const slot=slots[Number(source.dataset.handSlot)];if(!slot||placed.has(slot.slotIndex)||(slot.key===formula.out&&missingInputs().length))return;
+ if(!valueAt(index).ok){uiStatus('Для цих значень результат не визначений. Змініть початкові або сталі числа.');return;}
+ ev.preventDefault();hideTrend(true);
+ const r=source.getBoundingClientRect(),ghost=document.createElement('span');ghost.className='fm6-hand-ghost';ghost.textContent=source.textContent;root.append(ghost);
+ drag={pid:ev.pointerId,slot,source,ghost,w:r.width,h:r.height,f:parseFloat(getComputedStyle(source).fontSize)||29,targetFont:fittedFont(slot.cover,source.textContent,fontSize),startY:ev.clientY};
+ source.style.opacity='0';slot.element.classList.add('drag-target');positionHand(drag,ev.clientX,ev.clientY);
+ try{root.setPointerCapture(ev.pointerId)}catch(_){} uiStatus(`Перетягніть ${source.textContent} на букву ${slot.key}.`);updateButtons();
+}
+function advanceColumn(slot){
+ const track=$('fm6-track-'+slot.slotIndex),list=track?.querySelector('.fm6-track-list');if(!list)return;
+ const old=sourceNodes[slot.slotIndex];const before=Array.from(list.children).filter(n=>n!==old).map(n=>({n,y:n.getBoundingClientRect().top}));
+ old?.remove();const tick=document.createElement('span');tick.className='fm6-tick';tick.textContent=slot.key===formula.out?'?':format(valueAt(index+4).v[slot.key]);list.prepend(tick);
+ const current=list.lastElementChild;current.classList.add('current');sourceNodes[slot.slotIndex]=current;
+ for(const {n,y} of before){const delta=y-n.getBoundingClientRect().top;if(delta)n.animate([{transform:`translateY(${delta}px)`},{transform:'translateY(0)'}],{duration:300,easing:'ease-out'}).finished.catch(()=>{});}
+ tick.animate([{opacity:0,transform:'translateY(-12px)'},{opacity:1,transform:'translateY(0)'}],{duration:300,easing:'ease-out'}).finished.catch(()=>{});layoutTracks();refreshDragSources();
+}
+async function acceptHand(d){
+ const e=epoch,slot=d.slot,text=d.ghost.textContent,cover=slot.cover;
+ busy=true;manualCycle=true;updateButtons();d.ghost.classList.add('settle');
+ const a=d.ghost.getBoundingClientRect(),r=cover.getBoundingClientRect();
+ const frames=[{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px',fontSize:getComputedStyle(d.ghost).fontSize},{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',fontSize:d.targetFont+'px'}];
+ const anim=d.ghost.animate(frames,{duration:210,easing:'ease-out',fill:'forwards'});animations.push(anim);
+ try{await anim.finished;if(epoch!==e)return;cover.textContent=text;fit(cover,text);cover.classList.add('landed');cover.style.opacity='1';placed.add(slot.slotIndex);advanceColumn(slot);}catch(_){return}finally{d.ghost.remove();if(epoch===e)clearTarget();animations=animations.filter(x=>x!==anim);try{anim.cancel()}catch(_){}}
+ if(epoch!==e)return;
+ const missing=missingInputs();
+ if(slot.key!==formula.out){busy=false;updateButtons();
+ if(missing.length){uiStatus('Підставлено '+slot.key+'. Перетягніть '+missing.map(s=>s.key).join(', ')+'.');return;}
+ const output=slots.find(s=>s.key===formula.out);output.element.classList.add('drag-target');
+ uiStatus('Усі числа підставлено. Перетягніть «?» на '+formula.out+', щоб обчислити результат.');return;}
+ const data=valueAt(index);uiStatus('Обчислюємо '+formula.out+'.');
+ if(!await sleep(Math.round(350/currentSpeed()),e))return;
+ setEquationSign(data.result);if(!await appearResult(slot.cover,resultFormat(data.result),e))return;
+ uiStatus(`${formula.out} ${resultSign(data.result)} ${resultFormat(data.result)} ${formula.unit||''}`);
+ showTrend();if(epoch!==e)return;beginManualTable(data);
+}
+function finishHand(ev,cancel=false){
+ if(!drag||ev.pointerId!==drag.pid)return;const d=drag;
+ const correct=!cancel&&positionHand(d,ev.clientX,ev.clientY);drag=null;
+ try{if(root.hasPointerCapture(d.pid))root.releasePointerCapture(d.pid)}catch(_){}
+ if(!correct){d.ghost.remove();d.source.style.opacity='';clearTarget();if(d.target){uiStatus('Перетягніть число тільки в його комірку таблиці.');updateButtons();return;}if(!missingInputs().length)slots.find(s=>s.key===formula.out).element.classList.add('drag-target');uiStatus(cancel?manualHint():`Число належить лише букві ${d.slot.key}. Спробуйте ще раз.`);updateButtons();return;}
+ if(d.target)acceptTableHand(d);else acceptHand(d);
+}
+tracks.addEventListener('pointerdown',pickHand);
+eq.addEventListener('pointerdown',ev=>{
+ const source=ev.target.closest('.table-ready');if(!source||busy||paused||drag||ev.button>0)return;
+ const slot=slots.find(s=>s.cover===source);if(!slot)return;
+ const target=entryRow?.querySelector(`.fm6-landing[data-slot="${slot.slotIndex}"]`);if(!target)return;
+ ev.preventDefault();const r=source.getBoundingClientRect(),ghost=document.createElement('span');ghost.className='fm6-hand-ghost';ghost.textContent=source.textContent;root.append(ghost);
+ drag={pid:ev.pointerId,slot,source,target,ghost,w:r.width,h:r.height,f:parseFloat(getComputedStyle(source).fontSize)||fontSize,targetFont:parseFloat(getComputedStyle(target).fontSize)||29,startY:ev.clientY};
+ source.style.opacity='0';target.parentElement.classList.add('drag-target');positionHand(drag,ev.clientX,ev.clientY);
+ try{root.setPointerCapture(ev.pointerId)}catch(_){}uiStatus(`Перетягніть ${ghost.textContent} у підсвічену комірку таблиці.`);updateButtons();
+});
+eq.addEventListener('keydown',ev=>{if(!['Enter',' '].includes(ev.key)||busy||paused||drag)return;const source=ev.target.closest('.table-ready');if(!source)return;const slot=slots.find(s=>s.cover===source),target=entryRow?.querySelector(`.fm6-landing[data-slot="${slot.slotIndex}"]`);if(!target)return;ev.preventDefault();const r=source.getBoundingClientRect(),ghost=document.createElement('span');ghost.className='fm6-hand-ghost';ghost.textContent=source.textContent;root.append(ghost);Object.assign(ghost.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',fontSize:getComputedStyle(source).fontSize});source.style.opacity='0';acceptTableHand({slot,source,target,ghost,targetFont:parseFloat(getComputedStyle(target).fontSize)||29});});
+function beginManualTable(data){
+ mode='table';tablePlaced.clear();entryRow=drawTableRow(data);entryRow.classList.add('table-entry');table.append(entryRow);
+ entryRow.querySelectorAll('.fm6-landing').forEach(t=>fit(t,t.textContent));busy=false;updateButtons();
+ uiStatus('Результат обчислено. Перетягніть кожне число з формули в його комірку таблиці.');
+}
+async function acceptTableHand(d){
+ const e=epoch,{slot,source,target,ghost}=d;busy=true;updateButtons();ghost.classList.add('settle');
+ const a=ghost.getBoundingClientRect(),r=target.getBoundingClientRect();
+ const anim=ghost.animate([{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px',fontSize:getComputedStyle(ghost).fontSize},{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',fontSize:d.targetFont+'px'}],{duration:210,easing:'ease-out',fill:'forwards'});animations.push(anim);
+ try{await anim.finished;if(epoch!==e)return;target.style.visibility='visible';target.parentElement.classList.add('cell-filled');source.classList.remove('landed','flash','table-ready');source.style.opacity='0';source.textContent='';tablePlaced.add(slot.slotIndex);}catch(_){return;}finally{ghost.remove();if(epoch===e)clearTarget();animations=animations.filter(x=>x!==anim);try{anim.cancel()}catch(_){}}
+ if(epoch!==e)return;
+ if(tablePlaced.size===slots.length){uiStatus('Усі комірки заповнено. Рядок переміщується вниз.');const row=entryRow;row.classList.remove('table-entry');await commitRow(row,e);}
+ else{busy=false;updateButtons();uiStatus('Перетягніть решту чисел у таблицю.');}
+}
+async function commitRow(row,e){
+ const older=rows.slice();const moving=[row,...older];const motions=moving.map((r,i)=>{const a=r.animate([{transform:`translateY(${i*rowHeight}px)`},{transform:`translateY(${(i+1)*rowHeight}px)`}],{duration:Math.round(550/currentSpeed()),easing:'ease-in-out',fill:'forwards'});animations.push(a);if(paused)a.pause();return {r,a,i};});
+ for(const {r,a,i} of motions){try{await a.finished}catch(_){}if(epoch!==e)return;r.style.transform=`translateY(${(i+1)*rowHeight}px)`;try{a.cancel()}catch(_){}animations=animations.filter(z=>z!==a);}
+ recordPoint();rows.unshift(row);index++;mode='empty';setCoversClean();const wasManual=manualCycle;placed.clear();tablePlaced.clear();entryRow=null;manualCycle=false;renderTracks(!wasManual);busy=false;updateSimplePanel();uiStatus('Рядок додано. '+(automatic?'Наступна підстановка автоматично.':manualHint()));updateButtons();schedule();
+}
+
+root.addEventListener('pointermove',ev=>{if(drag&&ev.pointerId===drag.pid){ev.preventDefault();positionHand(drag,ev.clientX,ev.clientY)}},{passive:false});
+root.addEventListener('pointerup',ev=>finishHand(ev));root.addEventListener('pointercancel',ev=>finishHand(ev,true));root.addEventListener('lostpointercapture',ev=>{if(drag&&ev.pointerId===drag.pid)finishHand(ev,true)});
+// Клавіатурний еквівалент: Enter або пробіл переносить вибране нижнє число до його букви.
+tracks.addEventListener('keydown',ev=>{if(!['Enter',' '].includes(ev.key))return;const n=ev.target.closest('.drag-ready');if(!n||busy||paused||automatic||drag||!valueAt(index).ok)return;ev.preventDefault();const slot=slots[+n.dataset.handSlot];const r=n.getBoundingClientRect();const g=document.createElement('span');g.className='fm6-hand-ghost';g.textContent=n.textContent;root.append(g);Object.assign(g.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',fontSize:getComputedStyle(n).fontSize});n.style.opacity='0';slot.element.classList.add('drag-target');acceptHand({slot,source:n,ghost:g,targetFont:fittedFont(slot.cover,n.textContent,fontSize)});});
+// Усі стовпчики — НА ТИХ САМИХ X-КООРДИНАТАХ, що й букви формули.
+// Це важливо: нижня таблиця більше не центрується незалежно від формули.
+function syncTablePositions(){
+ const tableRect=table.getBoundingClientRect();
+ const eqParts=Array.from(eq.children);
+ rows.forEach(row=>{
+  Array.from(row.children).forEach((cell,i)=>{
+   const ref=eqParts[i];if(!ref)return;
+   const r=ref.getBoundingClientRect();
+   cell.style.left=(r.left-tableRect.left)+'px';
+   cell.style.width=r.width+'px';
+   const landing=cell.querySelector('.fm6-landing');if(landing)fit(landing,landing.textContent);
+  });
+ });
+}
+function drawTableRow(d){
+ const row=document.createElement('div');row.className='fm6-data-row';
+ row.style.setProperty('--fm6-row-height',rowHeight+'px');
+ // Створюємо клітинку для кожного елемента формули — навіть для знаків =, ·, /.
+ // Їхні координати беремо З САМОЇ ФОРМУЛИ, а не обчислюємо від центра таблиці.
+ const refParts=Array.from(eq.children),tableRect=table.getBoundingClientRect();
+ let slotNo=0;
+ for(const ref of refParts){
+  const key=ref.dataset.key,rect=ref.getBoundingClientRect();
+  const cell=document.createElement('span');
+  cell.className=key?'fm6-variable':'fm6-operator';
+  cell.style.left=(rect.left-tableRect.left)+'px';
+  cell.style.width=rect.width+'px';
+  if(key){
+   cell.dataset.key=key;
+   const landing=document.createElement('span');landing.className='fm6-landing';
+   landing.dataset.slot=String(slotNo++);
+   landing.textContent=key===formula.out?resultFormat(d.result):format(d.v[key]);
+   cell.append(landing);
+  }else cell.textContent=ref.textContent.replace('=',resultSign(d.result));
+  row.append(cell);
+ }
+ return row;
+}
+/* Білий прямокутник летить разом із числом. Його розміри та шрифт
+   плавно змінюються від початкової комірки до точної площі підстановки. */
+function makeGhost(source,target,text){
+ const startPoint=point(source),endPoint=point(target);
+ const srcStyle=getComputedStyle(source),targetStyle=getComputedStyle(target);
+ const srcFont=fittedFont(source,text,parseFloat(srcStyle.fontSize)||24),dstFont=fittedFont(target,text,target.classList.contains('fm6-cover')?fontSize:parseFloat(targetStyle.fontSize)||fontSize);
+ const g=document.createElement('span');g.className='fm6-fly';g.textContent=text;
+ g.style.fontWeight=targetStyle.fontWeight||'650';
+ g.style.left=(startPoint.x-startPoint.w/2)+'px';g.style.top=(startPoint.y-startPoint.h/2)+'px';
+ g.style.width=startPoint.w+'px';g.style.height=startPoint.h+'px';g.style.fontSize=srcFont+'px';
+ world.append(g);
+ return {g,start:startPoint,end:endPoint,srcFont,dstFont};
+}
+async function moveGhost(source,target,text,ms,e,onArrive,onDepart){
+ const {g,start,end,srcFont,dstFont}=makeGhost(source,target,text);
+ if(typeof onDepart==='function')onDepart();
+ // Рухаються одночасно цифра і її непрозорий білий фон. У кінці
+ // прямокутник точно збігається з коміркою, не перекриваючи сусідні знаки.
+ const frame=(p,f)=>({left:(p.x-p.w/2)+'px',top:(p.y-p.h/2)+'px',width:p.w+'px',height:p.h+'px',fontSize:f+'px'});
+ const anim=g.animate([frame(start,srcFont),frame(end,dstFont)],{duration:ms,easing:'cubic-bezier(.35,.04,.18,1)',fill:'forwards'});
+ animations.push(anim);if(paused)anim.pause();
+ try{
+  await anim.finished;
+  if(epoch!==e)return false;
+  if(typeof onArrive==='function')onArrive();
+  return true;
+ }catch(_){return false}
+ finally{try{anim.cancel()}catch(_){}g.remove();animations=animations.filter(a=>a!==anim)}
+}
+async function appearResult(target,text,e){target.textContent=text;fit(target,text);target.classList.add('landed');target.style.opacity='1';const a=target.animate([{color:'#a3a3a3'},{color:'#111'}],{duration:Math.round(450/currentSpeed()),easing:'ease-out',fill:'forwards'});animations.push(a);if(paused)a.pause();try{await a.finished;return epoch===e}catch(_){return false}finally{if(epoch===e)target.style.opacity='1';try{a.cancel()}catch(_){}animations=animations.filter(x=>x!==a)}}
+function setEquationSign(n){const op=Array.from(eq.children).find(el=>el.classList.contains('fm6-text')&&(el.dataset.originalSign||el.textContent.includes('=')||el.textContent.includes('≈')));if(!op)return;if(!op.dataset.originalSign){op.dataset.originalSign=op.textContent;op.style.width=op.getBoundingClientRect().width+'px';op.style.textAlign='center';}op.textContent=n===undefined?op.dataset.originalSign:op.dataset.originalSign.replace('=',resultSign(n));}
+function setCoversClean(){setEquationSign();root.querySelectorAll('.fm6-cover').forEach(c=>{c.classList.remove('landed','flash','table-ready');c.style.opacity='';c.style.fontSize='';c.textContent=''});}
+async function substitute(){if(busy||paused)return;const e=epoch,d=valueAt(index);if(!d.ok){automatic=false;uiStatus('Для цих даних результат не визначений. Змініть числа або крок.');updateButtons();return}hideTrend(true);busy=true;updateButtons();
+ // Першим опускається найдальший праворуч символ: R, потім I.
+ const order=slots.filter(s=>s.key!==formula.out).sort((a,b)=>point(b.cover).x-point(a.cover).x);
+ for(const slot of order){if(e!==epoch)return;const key=slot.key,target=slot.cover,src=sourceNodes[slot.slotIndex],val=format(d.v[key]);uiStatus(`ПІДСТАНОВКА: ${key} = ${val}. Число закриває букву ${key}.`);
+ if(src)src.style.opacity='0';
+ if(!await moveGhost(src,target,val,Math.round(1080/currentSpeed()),e,()=>{
+  target.textContent=val;fit(target,val);target.classList.add('landed');target.style.opacity='1';
+ }))return;
+ if(!await sleep(Math.round(520/currentSpeed()),e))return;}
+ uiStatus('Виконуємо обчислення. Результат з’являється замість '+formula.out+'.');if(!await sleep(Math.round(300/currentSpeed()),e))return;
+ setEquationSign(d.result);if(!await appearResult(slots.find(s=>s.key===formula.out).cover,resultFormat(d.result),e))return;
+ showTrend();
+ if(!await sleep(Math.round(1650/currentSpeed()),e))return;
+ if(e!==epoch)return false;mode='filled';uiStatus(`${formula.out} ${resultSign(d.result)} ${resultFormat(d.result)} ${formula.unit||''}. Переносимо числа до таблиці.`);return true;}
+async function transfer(){if(mode!=='filled')return;const e=epoch,d=valueAt(index);busy=true;updateButtons();const row=drawTableRow(d);row.style.setProperty('--fm6-row-height',rowHeight+'px');table.append(row);row.querySelectorAll('.fm6-landing').forEach(t=>fit(t,t.textContent));
+ uiStatus('Числа переходять у таблицю справа наліво: '+slots.slice().reverse().map(s=>s.key).join(' → ')+'.');
+ const order=slots.slice().sort((a,b)=>point(b.cover).x-point(a.cover).x);
+ for(const slot of order){if(e!==epoch)return;const key=slot.key,source=slot.cover,target=row.querySelectorAll('.fm6-landing')[slot.slotIndex];if(!target)continue;const txt=(key===formula.out?resultFormat(d.result):format(d.v[key]));if(!await moveGhost(source,target,txt,Math.round(780/currentSpeed()),e,()=>{
+  target.style.visibility='visible';
+ },()=>{source.classList.remove('landed','flash');source.style.opacity='0';source.textContent='';}))return;if(!await sleep(Math.round(100/currentSpeed()),e))return;}
+ await commitRow(row,e);}
+function currentSpeed(){return numeric($('fm6-speed').value)||1}
+async function next(){if(busy||paused||drag||placed.size)return;const e=epoch;if(await substitute()&&epoch===e)await transfer();}
+function schedule(){if(!automatic||paused||busy)return;stopScheduled();clock=setTimeout(()=>{clock=null;next()},1150/currentSpeed())}
+function stopScheduled(){if(clock){clearTimeout(clock);clock=null;}}
+function startAuto(){if(automatic||drag||placed.size)return;automatic=true;paused=false;updateButtons();if(!busy)next()}
+function pause(){if(paused){paused=false;automatic=resumeAuto;resumeAuto=false;animations.forEach(a=>{try{a.play()}catch(_){}});const ready=waiters.filter(w=>w.resume);waiters=waiters.filter(w=>!w.resume);ready.forEach(w=>w.resume());uiStatus('Продовжуємо рух.');schedule();}else{resumeAuto=automatic;automatic=false;paused=true;stopScheduled();animations.forEach(a=>{try{a.pause()}catch(_){}});uiStatus('Зупинено: числа залишаються на місці.');}updateButtons()}
+function reset(){stopAll();index=0;rows=[];table.replaceChildren();clearPointGraph();buildEquation();setCoversClean();renderTracks(false);updateSimplePanel();uiStatus(manualHint());updateButtons()}
+function createOptions(){const groups=[...new Set(FORMULAS.map(f=>f.group))];const select=$('fm6-choice');select.replaceChildren();groups.forEach(group=>{const optgroup=document.createElement('optgroup');optgroup.label=group;FORMULAS.filter(f=>f.group===group).forEach(f=>{const o=document.createElement('option');o.value=f.id;o.textContent=f.title;optgroup.append(o)});select.append(optgroup)});}
+function setFixedInputs(){
+ const container=$('fm6-variable-fields');container.replaceChildren();
+ for(const x of formula.inputs){
+  const active=x.k===vary;
+  const box=document.createElement('div');box.className='fm6-var-setting'+(active?' selected':'');
+  const label=document.createElement('label');label.title=x.name;
+  const radio=document.createElement('input');radio.type='radio';radio.name='fm6-vary';radio.value=x.k;radio.checked=active;radio.setAttribute('aria-label','Збільшуємо '+x.name+' ('+x.k+') на 1');
+  radio.onchange=()=>{if(!radio.checked||x.k===vary)return;fixed[vary]=start;vary=x.k;start=fixed[vary];step=1;setFixedInputs();reset();};
+  const symbol=document.createElement('span');symbol.className='fm6-var-symbol';symbol.textContent=x.k;
+  const kind=document.createElement('span');kind.className='fm6-var-kind';kind.textContent=active?' +1 ↑':'Стала';
+  label.append(radio,symbol,kind);
+  const inp=document.createElement('input');inp.type='number';inp.step='any';inp.value=active?start:fixed[x.k];inp.title=(active?'Початкове значення: ':'Стале значення: ')+x.name;inp.setAttribute('aria-label',inp.title);
+  inp.onchange=()=>{const v=inp.value.trim()===''?NaN:numeric(inp.value);if(Number.isFinite(v)){fixed[x.k]=v;if(x.k===vary)start=v;reset()}else inp.value=x.k===vary?start:fixed[x.k];};
+  const unit=document.createElement('span');unit.className='fm6-var-unit';unit.textContent=x.u;
+  box.append(label,inp,unit);container.append(box);
+ }
+}
+function load(id){formula=FORMULAS.find(x=>x.id===id)||FORMULAS[0];vary=formula.id==='f1'?'I':formula.varyKey;fixed=Object.fromEntries(formula.inputs.map(x=>[x.k,x.def]));const varied=formula.inputs.find(x=>x.k===vary);start=formula.id==='f1'?1:(varied.seq[0]??varied.def);step=1;
+ $('fm6-choice').value=formula.id;$('fm6-name').textContent=formula.title;
+ setFixedInputs();stopAll();index=0;rows=[];table.replaceChildren();clearPointGraph();buildEquation();renderTracks(false);setCoversClean();updateSimplePanel();uiStatus(manualHint());updateButtons();}
+function showList(){const panel=$('fm6-list-content');panel.replaceChildren();allKeys.forEach(key=>{const div=document.createElement('div'),title=document.createElement('strong'),ol=document.createElement('ol');title.textContent=key+(key===formula.out?' (результат)':'');for(let j=0;j<100;j++){const d=valueAt(index+j),li=document.createElement('li');li.textContent=key===formula.out?'?':format(d.v[key]);ol.append(li)}div.append(title,ol);panel.append(div)});$('fm6-list-modal').hidden=false;}
+function open(id){root.classList.add('fm6-open');root.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';load(id||formula.id);requestAnimationFrame(()=>{layoutTracks();const centerX=eq.getBoundingClientRect().left+eq.offsetWidth/2;stage.scrollLeft=Math.max(0,(world.clientWidth-stage.clientWidth)/2);root.style.setProperty('--fm6-label-x',(stage.scrollLeft+8)+'px');});}
+function close(){if(document.fullscreenElement===root)document.exitFullscreen().catch(()=>{});$('fm6-list-modal').hidden=true;}
+stage.addEventListener('scroll',()=>root.style.setProperty('--fm6-label-x',(stage.scrollLeft+8)+'px'));
+window.fm6Open=open;window.ffOpen=open;
+createOptions();
+function chooseProcessTab(showModel){$('ph-model').hidden=!showModel;$('ph-graph').hidden=showModel;$('ph-model-tab').setAttribute('aria-pressed',String(showModel));$('ph-graph-tab').setAttribute('aria-pressed',String(!showModel));if(!showModel)drawPointGraph();}
+$('ph-model-tab').onclick=()=>chooseProcessTab(true);$('ph-graph-tab').onclick=()=>chooseProcessTab(false);
+$('fm6-choice').addEventListener('change',e=>load(e.target.value));
+buttons.step.addEventListener('click',next);buttons.auto.addEventListener('click',startAuto);buttons.pause.addEventListener('click',pause);buttons.reset.addEventListener('click',reset);
+$('fm6-list').addEventListener('click',showList);$('fm6-list-close').addEventListener('click',()=>{$('fm6-list-modal').hidden=true});$('fm6-close').addEventListener('click',close);
+$('fm6-full').addEventListener('click',async()=>{try{if(document.fullscreenElement===root)await document.exitFullscreen();else await root.requestFullscreen()}catch(e){uiStatus('Режим на весь екран недоступний у цьому браузері.')}});
+document.addEventListener('keydown',e=>{if(!root.classList.contains('fm6-open'))return;if(e.key==='Escape'){if(!$('fm6-list-modal').hidden){$('fm6-list-modal').hidden=true}else if(document.fullscreenElement!==root)close()}else if(e.key==='ArrowRight'&&!['INPUT','SELECT'].includes(document.activeElement.tagName)){e.preventDefault();next()}});
+window.addEventListener('resize',()=>{if(root.classList.contains('fm6-open')&&!busy&&!drag&&!placed.size){buildEquation();renderTracks(false);syncTablePositions();updateSimplePanel();if(mode==='filled'){const d=valueAt(index);setEquationSign(d.result);slots.forEach(slot=>{const t=slot.cover;t.textContent=slot.key===formula.out?resultFormat(d.result):format(d.v[slot.key]);fit(t,t.textContent);t.classList.add('landed');t.style.opacity='1';if(sourceNodes[slot.slotIndex]&&slot.key!==formula.out)sourceNodes[slot.slotIndex].style.opacity='0';});}}});
+})();
+
+fm6Open("f1");
+</script></body></html>
