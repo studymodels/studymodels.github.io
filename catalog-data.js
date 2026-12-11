@@ -79,6 +79,29 @@ window.STUDYMODELS = {
   },
   "models": [
     {
+      "path": "shkilnyi_godynnyk_zemli_bila_ramka.html",
+      "title": [
+        "Шкільний годинник Землі",
+        "Earth’s school clock"
+      ],
+      "desc": [
+        "Подивіться, як обертається Земля за час уроку чи перерви. 3D-глобус із київським часом, розкладом і дзвінками.",
+        "See how far Earth turns during a lesson or break. A 3D globe with Kyiv time, a timetable and school bells."
+      ],
+      "subjects": [
+        "astronomy",
+        "physics"
+      ],
+      "grades": [
+        7
+      ],
+      "topic": "circle",
+      "types": [
+        "model"
+      ],
+      "bilingual": false
+    },
+    {
       "path": "uniform-motion.html",
       "title": [
         "Рівномірний рух",
